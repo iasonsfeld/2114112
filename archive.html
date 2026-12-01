@@ -38,6 +38,7 @@ opacity:0.6;
 a:focus-visible{outline:1px dotted white;outline-offset:4px;}
 
 #zufall{
+transition:opacity .25s ease;
 min-height:200px;
 margin-bottom:64px;
 }
@@ -69,6 +70,19 @@ font-size:18px;
 
 }
 
+.spur{
+display:flex;
+flex-wrap:wrap;
+gap:4px 14px;
+font-size:11px;
+letter-spacing:1px;
+margin:-32px 0 48px;
+opacity:0.35;
+}
+.spur a{opacity:0.6;}
+.spur a.hier{opacity:1;}
+.spur:hover{opacity:0.8;}
+
 </style>
 
 </head>
@@ -81,13 +95,15 @@ archive
 
 <section id="zufall" aria-live="polite"></section>
 
+<nav class="spur" id="spur" aria-label="weg"></nav>
+
 <nav class="steuerung">
 <a href="#" id="zurueck" aria-label="zurück">⟲</a>
 <a href="#" id="weiter" aria-label="neuer text">⟳</a>
 </nav>
 
 <noscript>
-<p><a href="texts/001.html">○○○○○○○○</a> · <a href="texts/002.html">○○○○○○○△</a> · <a href="texts/003.html">○○○○○○△○</a> · <a href="texts/004.html">○○○○○○△△</a></p>
+<p><a href="texts/001.html">○○○○○○○○</a> · <a href="texts/002.html">○○○○○○○△</a> · <a href="texts/003.html">○○○○○○△○</a> · <a href="texts/004.html">○○○○○○△△</a> · <a href="texts/005.html">○○○○○○△□</a></p>
 </noscript>
 
 <br><br>
@@ -96,64 +112,71 @@ archive
 
 <script>
 (function () {
-  var texte = ["001", "002", "003", "004"];
-
   // kenogramme: trito-normalformen der länge 8 (4140 formen), in kanonischer folge
   var LAENGE = 8, ZEICHEN = "○△□◇⬠⬡▽☆", kenogramme = [];
   (function erzeuge(p, m) {
     if (p.length === LAENGE) { kenogramme.push(p.map(function (v) { return ZEICHEN[v]; }).join("")); return; }
     for (var v = 0; v <= m + 1; v++) erzeuge(p.concat(v), Math.max(m, v));
   })([0], 0);
-  function kenogramm(nummer) { return kenogramme[parseInt(nummer, 10) - 1] || nummer; }
-  var ziel = document.getElementById("zufall");
-  var verlauf = [];
-  var position = -1;
+  function kenogramm(nr) { return kenogramme[parseInt(nr, 10) - 1] || nr; }
 
-  function laden(nummer) {
-    fetch("texts/" + nummer + ".html")
-      .then(function (r) { return r.text(); })
-      .then(function (html) {
-        var doc = new DOMParser().parseFromString(html, "text/html");
+  var ziel = document.getElementById("zufall"), spur = document.getElementById("spur");
+  var texte = [], weg = [], pos = -1;
+
+  // ein weg: alle zettel in zufälliger folge, ohne wiederholung;
+  // ist er gegangen, beginnt ein neuer, der nicht mit dem letzten zettel anfängt
+  function neuerWeg() {
+    var rest = texte.slice();
+    for (var i = rest.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1)), t = rest[i]; rest[i] = rest[j]; rest[j] = t;
+    }
+    if (rest.length > 1 && rest[0] === weg[weg.length - 1]) rest.push(rest.shift());
+    return rest;
+  }
+
+  function laden(nr) {
+    ziel.style.opacity = 0;
+    fetch("texts/" + nr + ".html").then(function (r) { return r.text(); }).then(function (html) {
+      var doc = new DOMParser().parseFromString(html, "text/html");
+      setTimeout(function () {
         ziel.innerHTML = "";
-
         var kopf = document.createElement("div");
         kopf.className = "nummer";
-        kopf.textContent = kenogramm(nummer);
+        kopf.textContent = kenogramm(nr);
         ziel.appendChild(kopf);
-
-        doc.querySelectorAll("main p").forEach(function (p) {
-          ziel.appendChild(document.importNode(p, true));
-        });
-      });
+        doc.querySelectorAll("main p").forEach(function (p) { ziel.appendChild(document.importNode(p, true)); });
+        ziel.style.opacity = 1;
+        zeichneSpur();
+      }, 250);
+    });
   }
 
-  function neu() {
-    var letzter = verlauf[verlauf.length - 1];
-    var kandidaten = texte.filter(function (t) { return t !== letzter; });
-    var nummer = kandidaten[Math.floor(Math.random() * kandidaten.length)];
-    verlauf = verlauf.slice(0, position + 1);
-    verlauf.push(nummer);
-    position = verlauf.length - 1;
-    laden(nummer);
+  function zeichneSpur() {
+    spur.innerHTML = "";
+    weg.slice(0, pos + 1).forEach(function (nr, i) {
+      var a = document.createElement("a");
+      a.href = "#";
+      a.textContent = kenogramm(nr);
+      if (i === pos) a.className = "hier";
+      a.addEventListener("click", function (e) { e.preventDefault(); pos = i; laden(weg[pos]); });
+      spur.appendChild(a);
+    });
   }
 
-  function zurueck() {
-    if (position > 0) {
-      position -= 1;
-      laden(verlauf[position]);
-    }
+  function weiter() {
+    if (pos === weg.length - 1) weg = weg.concat(neuerWeg());
+    pos += 1;
+    laden(weg[pos]);
   }
+  function zurueck() { if (pos > 0) { pos -= 1; laden(weg[pos]); } }
 
-  document.getElementById("weiter").addEventListener("click", function (e) {
-    e.preventDefault();
-    neu();
+  document.getElementById("weiter").addEventListener("click", function (e) { e.preventDefault(); weiter(); });
+  document.getElementById("zurueck").addEventListener("click", function (e) { e.preventDefault(); zurueck(); });
+
+  fetch("texts/index.json").then(function (r) { return r.json(); }).then(function (liste) {
+    texte = liste;
+    weiter();
   });
-  document.getElementById("zurueck").addEventListener("click", function (e) {
-    e.preventDefault();
-    zurueck();
-  });
-
-  neu();
 })();
 </script>
 
