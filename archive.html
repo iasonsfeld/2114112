@@ -40,7 +40,7 @@ a:focus-visible{outline:1px dotted white;outline-offset:4px;}
 #zufall{
 transition:opacity .25s ease;
 min-height:200px;
-margin-bottom:64px;
+margin-bottom:32px;
 }
 
 #zufall p{
@@ -56,9 +56,11 @@ margin-bottom:20px;
 
 .steuerung{
 display:flex;
-justify-content:space-between;
+gap:16px;
 font-size:20px;
+margin:0 0 32px;
 }
+#zufall + .steuerung{margin:0 0 24px;}
 
 @media (max-width:600px){
 
@@ -76,7 +78,7 @@ flex-wrap:wrap;
 gap:4px 14px;
 font-size:11px;
 letter-spacing:1px;
-margin:-32px 0 48px;
+margin:0 0 48px;
 opacity:0.35;
 }
 .spur a{opacity:0.6;}
@@ -93,14 +95,21 @@ opacity:0.35;
 archive
 </header>
 
+<nav class="steuerung">
+<a href="#" class="zurueck" aria-label="zurück">⟲</a>
+<a href="#" class="weiter" aria-label="weiter">⟳</a>
+</nav>
+
 <section id="zufall" aria-live="polite"></section>
+
+<nav class="steuerung">
+<a href="#" class="zurueck" aria-label="zurück">⟲</a>
+<a href="#" class="weiter" aria-label="weiter">⟳</a>
+</nav>
 
 <nav class="spur" id="spur" aria-label="weg"></nav>
 
-<nav class="steuerung">
-<a href="#" id="zurueck" aria-label="zurück">⟲</a>
-<a href="#" id="weiter" aria-label="neuer text">⟳</a>
-</nav>
+
 
 <noscript>
 <p><a href="texts/001.html">○○○○○○○○</a> · <a href="texts/002.html">○○○○○○○△</a> · <a href="texts/003.html">○○○○○○△○</a> · <a href="texts/004.html">○○○○○○△△</a> · <a href="texts/005.html">○○○○○○△□</a></p>
@@ -170,8 +179,8 @@ archive
   }
   function zurueck() { if (pos > 0) { pos -= 1; laden(weg[pos]); } }
 
-  document.getElementById("weiter").addEventListener("click", function (e) { e.preventDefault(); weiter(); });
-  document.getElementById("zurueck").addEventListener("click", function (e) { e.preventDefault(); zurueck(); });
+  document.querySelectorAll(".steuerung .weiter").forEach(function (a) { a.addEventListener("click", function (e) { e.preventDefault(); weiter(); }); });
+  document.querySelectorAll(".steuerung .zurueck").forEach(function (a) { a.addEventListener("click", function (e) { e.preventDefault(); zurueck(); }); });
 
   fetch("texts/index.json").then(function (r) { return r.json(); }).then(function (liste) {
     texte = liste;
