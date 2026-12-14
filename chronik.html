@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="zeichnung, schrift, kenogrammatik. arbeiten, fragmente & ereignisse.">
+<meta name="theme-color" content="#0c0c0c">
+<link rel="canonical" href="https://2114112.icu/chronik.html">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="2114112">
+<meta property="og:title" content="chronik · 2114112">
+<meta property="og:description" content="zeichnung, schrift, kenogrammatik. arbeiten, fragmente & ereignisse.">
+<meta property="og:url" content="https://2114112.icu/chronik.html">
+<meta property="og:image" content="https://2114112.icu/vorschau.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+
+<title>chronik · 2114112</title>
+
+<style>
+body{
+font-family:"Courier New", Courier, monospace;
+margin:40px auto;
+max-width:720px;
+padding:20px;
+line-height:1.7;
+font-size:16px;
+}
+a{text-decoration:none;border:0;}
+#chronik h2{
+font-weight:normal;
+font-size:13px;
+letter-spacing:2px;
+color:var(--leise);
+margin:56px 0 16px;
+padding-bottom:12px;
+border-bottom:1px solid rgba(236,236,236,.12);
+}
+#chronik h2:first-child{margin-top:0;}
+.eintrag{
+display:grid;
+grid-template-columns:110px 1fr auto;
+gap:24px;
+font-size:13px;
+padding:6px 0;
+}
+.eintrag .wann,.eintrag .wo{color:var(--leise);}
+.eintrag .wo{text-align:right;}
+.leer{color:var(--still);font-size:24px;}
+@media (max-width:600px){
+body{margin:18px;padding:6px;}
+.eintrag{grid-template-columns:1fr;gap:0;padding:10px 0;}
+.eintrag .wo{text-align:left;}
+}
+</style>
+<link rel="stylesheet" href="/stil.css">
+</head>
+<body>
+
+<nav class="pfad"><a href="/">current</a><span>/</span><span class="hier">chronik</span></nav>
+
+<main id="chronik" aria-label="vergangene ereignisse"></main>
+
+<script src="/ereignisse.js"></script>
+<script src="/bg.js"></script>
+<script src="/schrift.js"></script>
+<script src="/cursor.js"></script>
+</body>
+</html>

@@ -210,6 +210,7 @@ a:focus-visible{outline:1px dotted white;outline-offset:4px;}
 <div class="gruppe">
 <a href="gallery/">gallery</a>
 <a href="archive.html">archive</a>
+<a href="chronik.html">chronik</a>
 </div>
 
 <div class="gruppe">
@@ -257,12 +258,9 @@ a:focus-visible{outline:1px dotted white;outline-offset:4px;}
 in meontischen gründen agieren bedeutet, dass wir uns nicht an scheinbar objektiven dimensionen kontingenter welten orientieren, um nicht ihren gravitationen zu verfallen. erst die verwirklichung eines übergangs erschafft sender & empfänger gleichzeitig. wenn antworten erwartet werden, glauben wir noch an die existenz eines empfängers, dann glauben wir noch an die existenz eines senders.
 </p>
 
-<div class="ereignis">
-<span class="was">seit fr 04.12. · <a href="https://www.instagram.com/lichtungn/" target="_blank" rel="noopener">lichtungn</a> x DATABASE ANIMALS · mavra · chicago</span>
-<span class="uhr">jetzt</span>
-</div>
-
 </main>
+
+<section id="ereignisse" aria-label="ereignisse"></section>
 
 <script>
 (function () {
@@ -296,21 +294,6 @@ in meontischen gründen agieren bedeutet, dass wir uns nicht an scheinbar objekt
 </script>
 <script>
 (function () {
-  // je ereignis eine uhr; danach jetzt, nach drei stunden weg
-  function zwei(n) { return (n < 10 ? "0" : "") + n; }
-  document.querySelectorAll(".ereignis[data-start]").forEach(function (box) {
-    var start = Date.parse(box.dataset.start), uhr = box.querySelector(".uhr");
-    function ticken() {
-      var d = start - Date.now();
-      if (d <= -3 * 3600e3) { box.hidden = true; return; }
-      if (d <= 0) { uhr.textContent = "jetzt"; return setTimeout(ticken, 30000); }
-      var s = Math.floor(d / 1000);
-      var t = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60);
-      uhr.textContent = (t ? t + "t " : "") + zwei(h) + ":" + zwei(m) + ":" + zwei(s % 60);
-      setTimeout(ticken, 1000 - Date.now() % 1000);
-    }
-    ticken();
-  });
 })();
 </script>
 <script>
@@ -325,6 +308,7 @@ in meontischen gründen agieren bedeutet, dass wir uns nicht an scheinbar objekt
   }).catch(function () {});
 })();
 </script>
+<script src="/ereignisse.js"></script>
 <script src="/bg.js"></script>
 <script src="/schrift.js"></script>
 <script src="/cursor.js"></script>
