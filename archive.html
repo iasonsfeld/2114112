@@ -100,6 +100,9 @@ opacity:0.35;
 .spur a.hier{opacity:1;}
 .spur:hover{opacity:0.8;}
 
+#zufall .kenogramm{display:flex;align-items:baseline;gap:14px;}
+#zufall .kenogramm a{color:var(--schrift);letter-spacing:0;padding:0 2px;}
+
 </style>
 
 <link rel="stylesheet" href="/stil.css">
@@ -109,17 +112,7 @@ opacity:0.35;
 
 <nav class="pfad"><a href="/">current</a><span>/</span><span class="hier">archive</span></nav>
 
-<nav class="steuerung">
-<a href="#" class="zurueck" aria-label="zurück">⟲</a>
-<a href="#" class="weiter" aria-label="weiter">⟳</a>
-</nav>
-
 <section id="zufall" aria-live="polite"></section>
-
-<nav class="steuerung">
-<a href="#" class="zurueck" aria-label="zurück">⟲</a>
-<a href="#" class="weiter" aria-label="weiter">⟳</a>
-</nav>
 
 <nav class="spur" id="spur" aria-label="weg"></nav>
 
@@ -161,7 +154,16 @@ opacity:0.35;
         ziel.innerHTML = "";
         var kopf = document.createElement("div");
         kopf.className = "kenogramm";
-        kopf.textContent = kenogramm(nr);
+        var zk = document.createElement("span");
+        zk.textContent = kenogramm(nr);
+        kopf.appendChild(zk);
+        [["zurueck", "<", "zurück", zurueck], ["weiter", ">", "weiter", weiter]].forEach(function (b) {
+          var a = document.createElement("a");
+          a.href = "#"; a.className = b[0]; a.textContent = b[1];
+          a.setAttribute("aria-label", b[2]);
+          a.addEventListener("click", function (e) { e.preventDefault(); b[3](); });
+          kopf.appendChild(a);
+        });
         ziel.appendChild(kopf);
         doc.querySelectorAll("main p").forEach(function (p) { ziel.appendChild(document.importNode(p, true)); });
         ziel.style.opacity = 1;
@@ -188,9 +190,6 @@ opacity:0.35;
     laden(weg[pos]);
   }
   function zurueck() { if (pos > 0) { pos -= 1; laden(weg[pos]); } }
-
-  document.querySelectorAll(".steuerung .weiter").forEach(function (a) { a.addEventListener("click", function (e) { e.preventDefault(); weiter(); }); });
-  document.querySelectorAll(".steuerung .zurueck").forEach(function (a) { a.addEventListener("click", function (e) { e.preventDefault(); zurueck(); }); });
 
   fetch("texts/index.json").then(function (r) { return r.json(); }).then(function (liste) {
     texte = liste;
