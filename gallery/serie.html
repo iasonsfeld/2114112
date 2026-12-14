@@ -125,13 +125,22 @@
   function zeigen(i) {
     index = (i + werke.length) % werke.length;
     var w = werke[index];
+    if (history.replaceState) history.replaceState(null, "", "#" + encodeURIComponent(w.id));
     var nameEl = document.getElementById("name");
     nameEl.style.opacity = 0;
     bild.style.opacity = 0;
     var laden = function () {
       bild.onload = function () {
         einpassen();
-        requestAnimationFrame(function () { bild.style.opacity = 1; nameEl.textContent = w.name; nameEl.style.opacity = 1; });
+        requestAnimationFrame(function () { bild.style.opacity = 1; nameEl.textContent = "";
+        var t = document.createElement("span"); t.textContent = w.name; nameEl.appendChild(t);
+        var angaben = [w.jahr, w.technik, w.mass].filter(Boolean).join(" · ");
+        if (angaben) { var g = document.createElement("span"); g.className = "angaben"; g.textContent = angaben; nameEl.appendChild(g); }
+        if (w.verfuegbar && serie.anfrage) {
+          var q = document.createElement("a"); q.className = "anfrage";
+          q.href = "mailto:" + serie.anfrage + "?subject=" + encodeURIComponent((w.name || serie.titel) + " · " + serie.titel);
+          q.textContent = "anfrage"; nameEl.appendChild(q);
+        } nameEl.style.opacity = 1; });
       };
       bild.src = "serien/" + id + "/" + w.id + "." + endung;
     };
@@ -167,6 +176,7 @@
   function schliessen() {
     betr.classList.remove("offen"); leiste.hidden = true;
     document.body.style.overflow = "";
+    if (history.replaceState) history.replaceState(null, "", location.pathname + location.search);
     setTimeout(function () { if (!betr.classList.contains("offen")) { bild.removeAttribute("src"); bild.style.opacity = 0; } }, 460);
   }
 
@@ -274,16 +284,23 @@
 
     var raster = document.getElementById("raster");
     serie.werke.forEach(function (e, i) {
-      var w = typeof e === "string" ? { id: e, name: "" } : { id: e.id, name: e.titel || "" };
+      var w = typeof e === "string" ? { id: e } : Object.assign({}, e);
+      w.name = w.titel || "";
       werke.push(w);
       var b = document.createElement("button");
       b.innerHTML = '<div class="bild"><img loading="lazy" alt=""></div>';
       b.querySelector("img").src = "serien/" + id + (serie.klein === false ? "/" : "/klein/") + w.id + "." + endung;
       b.querySelector("img").alt = w.name || serie.titel;
+      if (w.v) { b.style.setProperty("--v", w.v); b.querySelector(".bild").style.aspectRatio = w.v; }
       b.style.animationDelay = Math.min(i * 45, 900) + "ms";
       b.addEventListener("click", function () { oeffnen(i); });
       raster.appendChild(b);
     });
+    // letzte reihe nicht aufblähen
+    var luecke = document.createElement("i"); luecke.className = "luecke"; raster.appendChild(luecke);
+    // direkter link auf ein werk
+    var ziel = decodeURIComponent(location.hash.slice(1));
+    if (ziel) werke.forEach(function (w, i) { if (w.id === ziel || w.name === ziel) oeffnen(i); });
   });
 })();
 </script>
