@@ -2,7 +2,7 @@
   // feines fernsehrauschen, bei jedem laden neu
   var c = document.createElement("canvas");
   c.setAttribute("aria-hidden", "true");
-  c.style.cssText = "position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:-1;pointer-events:none;image-rendering:pixelated;";
+  c.style.cssText = "position:fixed;top:0;left:0;width:100vw;height:100vh;height:100lvh;z-index:-1;pointer-events:none;image-rendering:pixelated;";
   document.body.prepend(c);
 
   var dpr = Math.min(window.devicePixelRatio || 1, 2);

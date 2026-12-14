@@ -1,0 +1,92 @@
+/* gemeinsames system: farbe, schrift, abstände, pfad */
+
+:root{
+--grund:#111;
+--schrift:#ececec;
+--leise:rgba(236,236,236,.56);
+--still:rgba(236,236,236,.3);
+--uebergang:.25s cubic-bezier(.2,.6,.2,1);
+}
+
+html{background:var(--grund);}
+body{
+background:transparent;
+color:var(--schrift);
+-webkit-font-smoothing:antialiased;
+text-rendering:optimizeLegibility;
+font-kerning:normal;
+}
+
+::selection{background:var(--schrift);color:var(--grund);}
+
+a{color:inherit;transition:opacity var(--uebergang);}
+a:hover{opacity:.55;}
+a:focus-visible{outline:1px dotted var(--schrift);outline-offset:4px;}
+
+/* pfad oben auf jeder unterseite */
+.pfad{
+display:flex;
+flex-wrap:wrap;
+gap:10px;
+font-size:13px;
+letter-spacing:.5px;
+color:var(--leise);
+margin:0 0 72px;
+}
+.pfad a{color:var(--schrift);border:0;}
+.pfad span{color:var(--still);}
+.pfad .hier{color:var(--leise);}
+
+/* kenogramm als titel */
+.kenogramm{
+font-weight:normal;
+font-size:15px;
+letter-spacing:4px;
+color:var(--leise);
+margin:0 0 40px;
+}
+
+/* ereignisse */
+.ereignis{
+display:flex;
+justify-content:space-between;
+align-items:baseline;
+gap:24px;
+margin-top:72px;
+padding-top:16px;
+border-top:1px solid rgba(236,236,236,.12);
+font-size:13px;
+line-height:1.6;
+color:var(--leise);
+opacity:1;
+}
+.ereignis + .ereignis{margin-top:0;}
+.ereignis[hidden]{display:none;}
+.ereignis .uhr:empty{display:none;}
+.ereignis a{color:var(--schrift);}
+.ereignis .uhr{
+display:inline-flex;
+align-items:center;
+gap:8px;
+flex-shrink:0;
+margin:0;
+font-size:13px;
+letter-spacing:1px;
+color:var(--schrift);
+font-variant-numeric:tabular-nums;
+}
+.ereignis .uhr::before{
+content:"";
+width:6px;height:6px;border-radius:50%;
+background:var(--schrift);
+animation:puls 2.4s ease-in-out infinite;
+}
+@keyframes puls{0%,100%{opacity:.25}50%{opacity:1}}
+
+@media (max-width:600px){
+.ereignis{flex-direction:column;gap:6px;}
+.pfad{margin-bottom:48px;}
+}
+@media (prefers-reduced-motion:reduce){
+.ereignis .uhr::before{animation:none;}
+}

@@ -26,7 +26,7 @@
 <style>
 
 body{
-background:#161616;
+
 color:white;
 font-family:"Courier New", Courier, monospace;
 margin:40px auto;
@@ -102,13 +102,12 @@ opacity:0.35;
 
 </style>
 
+<link rel="stylesheet" href="/stil.css">
 </head>
 
 <body>
 
-<header>
-archive
-</header>
+<nav class="pfad"><a href="/">current</a><span>/</span><span class="hier">archive</span></nav>
 
 <nav class="steuerung">
 <a href="#" class="zurueck" aria-label="zurück">⟲</a>
@@ -129,10 +128,6 @@ archive
 <noscript>
 <p><a href="texts/001.html">○○○○○○○○</a> · <a href="texts/002.html">○○○○○○○△</a> · <a href="texts/003.html">○○○○○○△○</a> · <a href="texts/004.html">○○○○○○△△</a> · <a href="texts/005.html">○○○○○○△□</a></p>
 </noscript>
-
-<br><br>
-
-<a href="/">current</a>
 
 <script>
 (function () {
@@ -165,7 +160,7 @@ archive
       setTimeout(function () {
         ziel.innerHTML = "";
         var kopf = document.createElement("div");
-        kopf.className = "nummer";
+        kopf.className = "kenogramm";
         kopf.textContent = kenogramm(nr);
         ziel.appendChild(kopf);
         doc.querySelectorAll("main p").forEach(function (p) { ziel.appendChild(document.importNode(p, true)); });
