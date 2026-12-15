@@ -132,14 +132,7 @@
       bild.onload = function () {
         einpassen();
         requestAnimationFrame(function () { bild.style.opacity = 1; nameEl.textContent = "";
-        var t = document.createElement("span"); t.textContent = w.name; nameEl.appendChild(t);
-        var angaben = [w.jahr, w.technik, w.mass].filter(Boolean).join(" · ");
-        if (angaben) { var g = document.createElement("span"); g.className = "angaben"; g.textContent = angaben; nameEl.appendChild(g); }
-        if (w.verfuegbar && serie.anfrage) {
-          var q = document.createElement("a"); q.className = "anfrage";
-          q.href = "mailto:" + serie.anfrage + "?subject=" + encodeURIComponent((w.name || serie.titel) + " · " + serie.titel);
-          q.textContent = "anfrage"; nameEl.appendChild(q);
-        } nameEl.style.opacity = 1; });
+        var t = document.createElement("span"); t.textContent = w.name; nameEl.appendChild(t); nameEl.style.opacity = 1; });
       };
       bild.src = "serien/" + id + "/" + w.id + "." + endung;
     };
