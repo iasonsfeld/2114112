@@ -97,6 +97,7 @@ cursor:crosshair;
 .betrachter.offen{visibility:visible;opacity:1;transition:opacity .45s cubic-bezier(.2,.6,.2,1);}
 .betrachter.ziehen{cursor:grabbing;}
 .betrachter img{
+margin-top:-46px;
 transition:opacity .5s cubic-bezier(.2,.6,.2,1);
 position:absolute;left:50%;top:50%;
 max-width:none;
@@ -161,8 +162,9 @@ h1{color:var(--schrift);}
 
 /* vor & zurück im offenen werk: direkt hinter dem titel, wie im archiv */
 .leiste .kopfzeile{display:flex;align-items:flex-start;gap:14px;}
-.leiste .pfeile{display:flex;gap:2px;margin:-3px 0 0 -8px;flex-shrink:0;}
+.leiste .pfeile{position:absolute;left:50%;top:10px;transform:translateX(-50%);display:flex;gap:18px;}
 .leiste{opacity:.85;}
 #name .angaben{white-space:nowrap;}
 .leiste .pfeil{font-size:16px;padding:2px 8px;}
 .leiste .pfeil:hover{opacity:.55;}
+@media (max-width:600px){.leiste .pfeile{position:static;transform:none;order:-1;width:100%;justify-content:center;gap:40px;margin-bottom:6px;}}

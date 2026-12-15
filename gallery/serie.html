@@ -36,8 +36,9 @@
 </div>
 <div class="leiste" id="leiste" hidden>
   <span class="unten">
-    <span class="kopfzeile"><span class="pfeile"><button class="pfeil" id="zurueck" aria-label="vorheriges werk">&lt;</button><button class="pfeil" id="weiter" aria-label="nächstes werk">&gt;</button></span><span id="name"></span></span>
+    <span class="kopfzeile"><span id="name"></span></span>
   </span>
+  <span class="pfeile"><button class="pfeil" id="zurueck" aria-label="vorheriges werk">&lt;</button><button class="pfeil" id="weiter" aria-label="nächstes werk">&gt;</button></span>
   <button class="zu" id="zu" aria-label="schließen">×</button>
 </div>
 
@@ -116,7 +117,7 @@
   }
 
   function einpassen() {
-    basis = Math.min((innerWidth - 48) / bild.naturalWidth, (innerHeight - 96) / bild.naturalHeight);
+    basis = Math.min((innerWidth - 48) / bild.naturalWidth, (innerHeight - 190) / bild.naturalHeight);
     sofort(1, -bild.naturalWidth * basis / 2, -bild.naturalHeight * basis / 2);
   }
 
