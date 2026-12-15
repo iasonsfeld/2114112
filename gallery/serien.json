@@ -71,19 +71,35 @@
       },
       {
         "id": "16",
-        "v": 1.0
+        "v": 1.0,
+        "titel": "ideen samen: wind",
+        "technik": "digital handgemalt",
+        "mass": "2048 × 2048 px",
+        "jahr": "2025"
       },
       {
         "id": "17",
-        "v": 1.0
+        "v": 1.0,
+        "titel": "transgressio",
+        "technik": "digital handgemalt",
+        "mass": "2048 × 2048 px",
+        "jahr": "2025"
       },
       {
         "id": "18",
-        "v": 1.0
+        "v": 1.0,
+        "titel": "novasenti",
+        "technik": "digital handgemalt",
+        "mass": "2048 × 2048 px",
+        "jahr": "2025"
       },
       {
         "id": "19",
-        "v": 1.0
+        "v": 1.0,
+        "titel": "pluvio",
+        "technik": "digital handgemalt",
+        "mass": "2048 × 2048 px",
+        "jahr": "2025"
       },
       {
         "id": "20",
@@ -112,42 +128,66 @@
       {
         "id": "02",
         "titel": "interdimensionaler austausch",
-        "v": 1.0
+        "v": 1.0,
+        "technik": "acryl auf leinwand",
+        "mass": "100 × 100 cm",
+        "jahr": "2024"
       },
       {
         "id": "03",
         "titel": "neue gefühle erzeugen",
-        "v": 0.7417
+        "v": 0.7417,
+        "technik": "acryl auf leinwand",
+        "mass": "70 × 50 cm",
+        "jahr": "2025"
       },
       {
         "id": "04",
         "titel": "noti",
-        "v": 0.76
+        "v": 0.76,
+        "technik": "acryl auf leinwand",
+        "mass": "90 × 120 cm",
+        "jahr": "2025"
       },
       {
         "id": "05",
         "titel": "unreduzierbarkeiten",
-        "v": 0.75
+        "v": 0.75,
+        "technik": "acryl auf leinwand",
+        "mass": "53,5 × 33,5 cm",
+        "jahr": "2025"
       },
       {
         "id": "06",
         "titel": "wege in nichts",
-        "v": 0.9983
+        "v": 0.9983,
+        "technik": "acryl auf leinwand",
+        "mass": "100 × 100 cm",
+        "jahr": "2025"
       },
       {
         "id": "07",
         "titel": "welten sterben",
-        "v": 0.75
+        "v": 0.75,
+        "technik": "acryl auf leinwand",
+        "mass": "50 × 30 cm",
+        "jahr": "2025"
       },
       {
         "id": "08",
         "titel": "wirkliche interaktionen",
-        "v": 0.75
+        "v": 0.75,
+        "technik": "acryl auf leinwand",
+        "mass": "38 × 28 cm",
+        "jahr": "2025"
       },
       {
         "id": "09",
         "titel": "zwischen",
-        "v": 0.7967
+        "v": 0.7967,
+        "technik": "acryl auf leinwand",
+        "mass": "80 × 100 cm",
+        "jahr": "2025"
       },
       {
         "id": "10",
@@ -198,7 +238,10 @@
       {
         "id": "20",
         "titel": "freigeben",
-        "v": 0.7333
+        "v": 0.7333,
+        "technik": "acryl auf leinwand",
+        "mass": "38 × 28 cm",
+        "jahr": "2025"
       }
     ]
   },
