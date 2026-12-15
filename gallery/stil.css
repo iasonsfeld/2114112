@@ -120,6 +120,7 @@ transition:opacity 0.6s ease;
 .leiste button{
 all:unset;cursor:pointer;padding:2px 6px;font-size:13px;
 }
+.leiste button{pointer-events:auto;color:#fff!important;-webkit-text-fill-color:#fff;}
 .leiste button:focus-visible{outline:1px dotted white;}
 .leiste .zu{position:fixed;top:10px;right:14px;font-size:14px;}
 
@@ -157,3 +158,14 @@ h1{color:var(--schrift);}
 
 .raster > button{flex-grow:var(--v,1);flex-shrink:1;flex-basis:calc(var(--v,1) * 230px);}
 @media (max-width:600px){.raster > button{flex-basis:calc(var(--v,1) * 130px);}}
+
+/* vor & zurück im offenen werk */
+.leiste .pfeil{
+position:fixed;top:50%;transform:translateY(-50%);
+font-size:22px;padding:24px 18px;
+color:#fff;
+}
+.leiste .pfeil.links{left:6px;}
+.leiste .pfeil.rechts{right:6px;}
+.leiste .pfeil:hover{opacity:.6;}
+@media (max-width:600px){.leiste .pfeil{padding:20px 10px;font-size:20px;}}

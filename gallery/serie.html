@@ -36,10 +36,8 @@
 </div>
 <div class="leiste" id="leiste" hidden>
   <span id="name"></span>
-  <span>
-    <button id="zurueck" aria-label="vorheriges werk">⟲</button>
-    <button id="weiter" aria-label="nächstes werk">⟳</button>
-  </span>
+  <button class="pfeil links" id="zurueck" aria-label="vorheriges werk">&lt;</button>
+  <button class="pfeil rechts" id="weiter" aria-label="nächstes werk">&gt;</button>
   <button class="zu" id="zu" aria-label="schließen">×</button>
 </div>
 
@@ -249,6 +247,8 @@
       sofort(nz, bx - (ax - start.x) * nz / start.z, by - (ay - start.y) * nz / start.z);
     }
   });
+  var wisch = null;
+  betr.addEventListener("pointerdown", function (e) { if (e.pointerType !== "mouse" && zeiger.size <= 1) wisch = { x: e.clientX, y: e.clientY }; });
   function los(e) {
     if (e.pointerType === "mouse") {
       if (e.target === betr && zz <= 1.01) schliessen();
@@ -257,6 +257,10 @@
     zeiger.delete(e.pointerId);
     if (zeiger.size === 0) {
       betr.classList.remove("ziehen");
+      if (wisch && zz <= 1.01) {
+        var dx = e.clientX - wisch.x, dy = e.clientY - wisch.y;
+        if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) { wisch = null; zeigen(index + (dx < 0 ? 1 : -1)); return; }
+      }
       if (!bewegt && zz <= 1.01 && e.target === betr) schliessen();
     }
     neuStart();
