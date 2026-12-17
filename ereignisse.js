@@ -45,7 +45,7 @@
         var z = document.createElement("div");
         z.className = "eintrag";
         z.innerHTML = '<span class="wann"></span><span class="was">' + e.was + '</span><span class="wo"></span>';
-        z.querySelector(".wann").textContent = kurz(e.zeit).replace(/\s\d\d:\d\d$/, "");
+        z.querySelector(".wann").textContent = kurz(e.zeit).replace(/\s\d\d:\d\d$/, "").replace(/\s\d+–\d+ uhr$/, "");
         z.querySelector(".wo").textContent = e.ort;
         chronik.appendChild(z);
       });
