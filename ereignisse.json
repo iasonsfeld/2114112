@@ -1,15 +1,8 @@
 [
   {
-    "start": "2026-12-20T14:00:00+01:00",
-    "ende": "2026-12-20T20:00:00+01:00",
-    "zeit": "so 20.12.2026 14–20 uhr",
-    "was": "<a href=\"https://www.instagram.com/lichtungn/\" target=\"_blank\" rel=\"noopener\">lichtungn</a> x SHOPSHOP",
-    "ort": "nippes"
-  },
-  {
     "start": "2026-12-18T16:00:00+01:00",
-    "ende": "2026-12-18T22:00:00+01:00",
-    "zeit": "fr 18.12.2026 16–22 uhr",
+    "ende": "2026-12-20T20:00:00+01:00",
+    "zeit": "18.–20.12.2026",
     "was": "<a href=\"https://www.instagram.com/lichtungn/\" target=\"_blank\" rel=\"noopener\">lichtungn</a> x SHOPSHOP",
     "ort": "nippes"
   },
@@ -26,5 +19,12 @@
     "zeit": "mi 02.12.2026 20:00",
     "was": "<a href=\"https://www.instagram.com/mauswa1d/\" target=\"_blank\" rel=\"noopener\">mauswald</a> x sketchcorner",
     "ort": "wem gehört die welt · köln"
+  },
+  {
+    "start": "2026-11-06T00:00:00+01:00",
+    "ende": "2026-11-15T23:59:00+01:00",
+    "zeit": "06.–15.11.2026",
+    "was": "robodonien x <a href=\"https://www.instagram.com/mauswa1d/\" target=\"_blank\" rel=\"noopener\">mauswald</a>",
+    "ort": "köln"
   }
 ]
