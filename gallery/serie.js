@@ -225,13 +225,10 @@
 
     $("weiter").parentElement.style.visibility = werke.length > 1 ? "" : "hidden";
     werke.forEach(function (w, i) {
-      var a = document.createElement("a"), img = document.createElement("img");
+      var a = document.createElement("a");
       a.href = "#" + w.id;
       a.style.setProperty("--v", w.v || 1);
-      img.alt = w.titel || serie.titel;
-      if (i > 9) img.loading = "lazy";
-      img.src = pfad(w, serie.klein === false ? "" : "klein/");
-      a.appendChild(img);
+      a.appendChild(vorschau(serie, w));
       a.addEventListener("click", function (e) {
         if (e.ctrlKey || e.metaKey || e.shiftKey) return;
         e.preventDefault(); oeffnen(i);

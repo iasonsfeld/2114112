@@ -30,7 +30,11 @@
     fenster.href = "/gallery/serie.html?s=" + s.id + "#" + w.id;
     img.alt = w.titel || s.titel;
     img.onload = function () { img.classList.add("da"); };
-    img.src = "/gallery/serien/" + s.id + "/" + w.id + ".jpg";
+    var ort = "/gallery/serien/" + s.id + "/", gross = ort + w.id + ".jpg";
+    // kleine flächen bekommen die leichte fassung
+    var leicht = fenster.clientWidth < 600;
+    img.onerror = function () { img.onerror = null; img.src = gross; };
+    img.src = leicht ? ort + "fenster/" + w.id + ".avif" : gross;
   }).catch(function () {});
 
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
