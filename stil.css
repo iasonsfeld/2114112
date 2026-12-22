@@ -147,11 +147,8 @@ animation:atmen 8s ease-in-out infinite;
 .symbol .teil{position:absolute;left:0;top:0;width:100%;height:auto;-webkit-user-drag:none;}
 .auge{transform-origin:50% 55%;transition:transform 90ms ease-in;}
 .blinzeln .auge{transform:scaleY(.06);transition:transform 70ms ease-out;}
-.gabel-l{transform-origin:100% 100%;}
-.gabel-r{transform-origin:0 100%;}
-.gabel-l,.gabel-r{transition:transform 1.6s cubic-bezier(.3,.6,.2,1);}
-.weiten .gabel-l{transform:rotate(-9deg);}
-.weiten .gabel-r{transform:rotate(9deg);}
+/* figur als leinwand mit rand, damit beim weiten nichts abgeschnitten wird */
+.symbol canvas{position:absolute;left:-50%;top:-10%;width:200%;height:120%;pointer-events:none;}
 @keyframes atmen{
 0%,100%{transform:none;}
 25%{transform:translate(2px,-4px) rotate(1.2deg);}

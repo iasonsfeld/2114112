@@ -50,7 +50,43 @@
       blinzeln();
     }, zufall(2500, 7000));
   })();
-  (function weiten() {
-    setTimeout(function () { kurz(figur, "weiten", zufall(1800, 3200)); weiten(); }, zufall(6000, 14000));
-  })();
+
+  // gabel weitet sich: das ganze bild wird zeilenweise gebogen, nach oben immer stärker,
+  // am kreis gar nicht. so gibt es keine naht und keine schnittkante.
+  var bild = figur.querySelector("img"), B = 273, H = 844, MITTE = 136, ANSATZ = 236, WEITE = 46;
+  var blatt = document.createElement("canvas"), stift = blatt.getContext("2d"), stand = 0;
+  function zeichne(t) {
+    stift.setTransform(1, 0, 0, 1, 0, 0);
+    stift.clearRect(0, 0, blatt.width, blatt.height);
+    stift.translate(B * 0.5, H * 0.1);
+    stift.drawImage(bild, 0, ANSATZ, B, H - ANSATZ, 0, ANSATZ, B, H - ANSATZ);
+    for (var y = 0; y < ANSATZ; y++) {
+      var h = 1 - y / ANSATZ, d = WEITE * t * Math.pow(h, 1.6);
+      if (d) stift.drawImage(bild, MITTE - 1, y, 2, 1, MITTE - d - 1, y, 2 * d + 2, 1);
+      stift.drawImage(bild, 0, y, MITTE, 1, -d, y, MITTE, 1);
+      stift.drawImage(bild, MITTE, y, B - MITTE, 1, MITTE + d, y, B - MITTE, 1);
+    }
+  }
+  function biege(ziel, dauer) {
+    var von = stand, start = performance.now();
+    requestAnimationFrame(function schritt(jetzt) {
+      var k = Math.min(1, Math.max(0, (jetzt - start) / dauer));
+      stand = von + (ziel - von) * (0.5 - Math.cos(Math.PI * k) / 2);
+      zeichne(stand);
+      if (k < 1) requestAnimationFrame(schritt);
+    });
+  }
+  bild.decode().then(function () {
+    blatt.width = B * 2; blatt.height = Math.round(H * 1.2);
+    zeichne(0);
+    figur.appendChild(blatt);
+    bild.style.visibility = "hidden";
+    (function weiten() {
+      setTimeout(function () {
+        biege(1, 1600);
+        setTimeout(function () { biege(0, 1600); }, zufall(2000, 3400));
+        weiten();
+      }, zufall(6500, 14000));
+    })();
+  }).catch(function () {});
 })();
