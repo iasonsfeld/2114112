@@ -201,11 +201,11 @@ letter-spacing:2px;
 .chronik h2:first-child{margin-top:0;}
 .eintrag{
 display:grid;
-grid-template-columns:14ch minmax(0,1fr) minmax(0,1fr);
+grid-template-columns:14ch minmax(0,1fr);
 gap:0 24px;
 padding:7px 0;
 }
-.eintrag .wann,.eintrag .wo{opacity:.62;}
+.eintrag .wann{opacity:.62;}
 
 /* galerie: serien als bänder */
 .band{margin-bottom:64px;}

@@ -52,9 +52,8 @@
         if (j !== jahr) { jahr = j; var h = document.createElement("h2"); h.textContent = j; chronik.appendChild(h); }
         var z = document.createElement("div");
         z.className = "eintrag";
-        z.innerHTML = '<span class="wann"></span><span class="was">' + e.was + '</span><span class="wo"></span>';
+        z.innerHTML = '<span class="wann"></span><span class="was">' + (e.was + " · " + e.ort).replace(/ · /g, "\u00a0· ") + '</span>';
         z.querySelector(".wann").textContent = datum(e);
-        z.querySelector(".wo").textContent = e.ort;
         chronik.appendChild(z);
       });
     }
