@@ -20,13 +20,9 @@
     '<circle cx="8" cy="8" r="2.2" fill="#fff" ' + dunkel + ' stroke-width="1.5"/>', 16);
 
   var css =
-    "a,button,[role=button]{cursor:" + ring + ",pointer !important;}" +
-    ".raster button{cursor:" + oeffnen + ",zoom-in !important;}" +
-    ".betrachter,.betrachter.ziehen{cursor:" + punkt + ",crosshair !important;}" +
-    ".image-links img{cursor:inherit !important;}" +
-    "@keyframes einblenden{from{opacity:0}to{opacity:1}}" +
-    "body>*:not(canvas):not(.betrachter):not(.leiste){animation:einblenden .9s cubic-bezier(.2,.6,.2,1) both;}" +
-    "@media (prefers-reduced-motion:reduce){body>*{animation:none !important;}}";
+    "a,button{cursor:" + ring + ",pointer;}" +
+    ".raster a,.reihe a,.fenster{cursor:" + oeffnen + ",zoom-in;}" +
+    ".buehne{cursor:" + punkt + ",crosshair;}";
   var st = document.createElement("style");
   st.textContent = css;
   document.head.appendChild(st);

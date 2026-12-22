@@ -2,9 +2,10 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="zeichnung, schrift, kenogrammatik. arbeiten, fragmente & ereignisse.">
-<meta name="theme-color" content="#0c0c0c">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>gallery · 2114112</title>
+<meta name="description" content="zeichnung, schrift, kenogrammatik. arbeiten, fragmente &amp; ereignisse.">
+<meta name="theme-color" content="#101010">
 <link rel="canonical" href="https://2114112.icu/gallery/">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" href="/favicon.png">
@@ -12,40 +13,28 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="2114112">
 <meta property="og:title" content="gallery · 2114112">
-<meta property="og:description" content="zeichnung, schrift, kenogrammatik. arbeiten, fragmente & ereignisse.">
+<meta property="og:description" content="zeichnung, schrift, kenogrammatik. arbeiten, fragmente &amp; ereignisse.">
 <meta property="og:url" content="https://2114112.icu/gallery/">
 <meta property="og:image" content="https://2114112.icu/vorschau.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<title>gallery · 2114112</title>
-<link rel="stylesheet" href="stil.css">
-<link rel="stylesheet" href="/stil.css">
+<link rel="stylesheet" href="/stil.css?v=2">
+<script src="/bg.js?v=2"></script>
 </head>
 <body>
 
-<nav class="pfad"><a href="/">current</a><span>/</span><span class="hier">gallery</span></nav>
+<nav class="nav" aria-label="seiten">
+<a href="/">current</a>
+<a href="/gallery/" aria-current="page">gallery</a>
+<a href="/archive.html">archive</a>
+<a href="/chronik.html">chronik</a>
+</nav>
 
-<main class="serien" id="serien"></main>
+<main id="serien"></main>
 
-<script>
-fetch("serien.json").then(function (r) { return r.json(); }).then(function (serien) {
-  var main = document.getElementById("serien");
-  serien.forEach(function (s, i) {
-    var erstes = typeof s.werke[0] === "string" ? s.werke[0] : s.werke[0].id;
-    var a = document.createElement("a");
-    a.href = "serie.html?s=" + s.id;
-    a.style.animationDelay = (i * 120) + "ms";
-    a.innerHTML =
-      '<div class="deckel"><img src="serien/' + s.id + (s.klein === false ? '/' : '/klein/') + erstes + '.' + (s.endung || 'jpg') + '"' + (s.endung === 'gif' ? ' style="image-rendering:pixelated"' : '') + ' alt=""></div>' +
-      '<div class="titel"><span></span></div>';
-    a.querySelector(".titel span").textContent = s.titel;
-    main.appendChild(a);
-  });
-});
-</script>
-<script src="/bg.js"></script>
-<script src="/schrift.js"></script>
-<script src="/cursor.js"></script>
+<script src="/gallery/galerie.js?v=2"></script>
+<script src="/schrift.js?v=2"></script>
+<script src="/cursor.js?v=2"></script>
 </body>
 </html>

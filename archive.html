@@ -1,12 +1,11 @@
 <!DOCTYPE html>
 <html lang="de">
-
 <head>
-
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="zeichnung, schrift, kenogrammatik. arbeiten, fragmente & ereignisse.">
-<meta name="theme-color" content="#0c0c0c">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>archive · 2114112</title>
+<meta name="description" content="zeichnung, schrift, kenogrammatik. arbeiten, fragmente &amp; ereignisse.">
+<meta name="theme-color" content="#101010">
 <link rel="canonical" href="https://2114112.icu/archive.html">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" href="/favicon.png">
@@ -14,192 +13,32 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="2114112">
 <meta property="og:title" content="archive · 2114112">
-<meta property="og:description" content="zeichnung, schrift, kenogrammatik. arbeiten, fragmente & ereignisse.">
+<meta property="og:description" content="zeichnung, schrift, kenogrammatik. arbeiten, fragmente &amp; ereignisse.">
 <meta property="og:url" content="https://2114112.icu/archive.html">
 <meta property="og:image" content="https://2114112.icu/vorschau.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-
-<title>archive · 2114112</title>
-
-<style>
-
-body{
-
-color:white;
-font-family:"Courier New", Courier, monospace;
-margin:40px auto;
-max-width:720px;
-padding:20px;
-line-height:1.7;
-font-size:16px;
-word-wrap:break-word;
-}
-
-header{
-margin-bottom:64px;
-}
-
-a{
-color:white;
-text-decoration:none;
-}
-
-a:hover{
-opacity:0.6;
-}
-
-a:focus-visible{outline:1px dotted white;outline-offset:4px;}
-
-#zufall{
-transition:opacity .25s ease;
-min-height:200px;
-margin-bottom:32px;
-}
-
-#zufall p{
-text-align:left;
-margin-bottom:26px;
-}
-
-#zufall .nummer{
-font-size:14px;
-opacity:0.7;
-margin-bottom:20px;
-}
-
-.steuerung{
-display:flex;
-gap:16px;
-font-size:20px;
-margin:0 0 32px;
-}
-#zufall + .steuerung{margin:0 0 24px;}
-
-@media (max-width:600px){
-
-body{
-margin:18px;
-padding:6px;
-font-size:18px;
-}
-
-}
-
-.spur{
-display:flex;
-flex-wrap:wrap;
-gap:4px 14px;
-font-size:11px;
-letter-spacing:1px;
-margin:0 0 48px;
-opacity:0.35;
-}
-.spur a{opacity:0.6;}
-.spur a.hier{opacity:1;}
-.spur:hover{opacity:0.8;}
-
-#zufall .kenogramm{display:flex;align-items:baseline;gap:14px;}
-#zufall .kenogramm a{color:var(--schrift);letter-spacing:0;padding:0 2px;}
-
-</style>
-
-<link rel="stylesheet" href="/stil.css">
+<link rel="stylesheet" href="/stil.css?v=2">
+<script src="/bg.js?v=2"></script>
 </head>
-
 <body>
 
-<nav class="pfad"><a href="/">current</a><span>/</span><span class="hier">archive</span></nav>
+<nav class="nav" aria-label="seiten">
+<a href="/">current</a>
+<a href="/gallery/">gallery</a>
+<a href="/archive.html" aria-current="page">archive</a>
+<a href="/chronik.html">chronik</a>
+</nav>
 
-<section id="zufall" aria-live="polite"></section>
-
+<main>
+<section class="text" id="zufall" aria-live="polite"></section>
 <nav class="spur" id="spur" aria-label="weg"></nav>
+<noscript><p><a href="/texts/001.html">○○○○○○○○</a> · <a href="/texts/002.html">○○○○○○○△</a> · <a href="/texts/003.html">○○○○○○△○</a> · <a href="/texts/004.html">○○○○○○△△</a> · <a href="/texts/005.html">○○○○○○△□</a></p></noscript>
+</main>
 
-
-
-<noscript>
-<p><a href="texts/001.html">○○○○○○○○</a> · <a href="texts/002.html">○○○○○○○△</a> · <a href="texts/003.html">○○○○○○△○</a> · <a href="texts/004.html">○○○○○○△△</a> · <a href="texts/005.html">○○○○○○△□</a></p>
-</noscript>
-
-<script>
-(function () {
-  // kenogramme: trito-normalformen der länge 8 (4140 formen), in kanonischer folge
-  var LAENGE = 8, ZEICHEN = "○△□◇⬠⬡▽☆", kenogramme = [];
-  (function erzeuge(p, m) {
-    if (p.length === LAENGE) { kenogramme.push(p.map(function (v) { return ZEICHEN[v]; }).join("")); return; }
-    for (var v = 0; v <= m + 1; v++) erzeuge(p.concat(v), Math.max(m, v));
-  })([0], 0);
-  function kenogramm(nr) { return kenogramme[parseInt(nr, 10) - 1] || nr; }
-
-  var ziel = document.getElementById("zufall"), spur = document.getElementById("spur");
-  var texte = [], weg = [], pos = -1;
-
-  // ein weg: alle zettel in zufälliger folge, ohne wiederholung;
-  // ist er gegangen, beginnt ein neuer, der nicht mit dem letzten zettel anfängt
-  function neuerWeg() {
-    var rest = texte.slice();
-    for (var i = rest.length - 1; i > 0; i--) {
-      var j = Math.floor(Math.random() * (i + 1)), t = rest[i]; rest[i] = rest[j]; rest[j] = t;
-    }
-    if (rest.length > 1 && rest[0] === weg[weg.length - 1]) rest.push(rest.shift());
-    return rest;
-  }
-
-  function laden(nr) {
-    ziel.style.opacity = 0;
-    fetch("texts/" + nr + ".html").then(function (r) { return r.text(); }).then(function (html) {
-      var doc = new DOMParser().parseFromString(html, "text/html");
-      setTimeout(function () {
-        ziel.innerHTML = "";
-        var kopf = document.createElement("div");
-        kopf.className = "kenogramm";
-        var zk = document.createElement("span");
-        zk.textContent = kenogramm(nr);
-        kopf.appendChild(zk);
-        [["zurueck", "<", "zurück", zurueck], ["weiter", ">", "weiter", weiter]].forEach(function (b) {
-          var a = document.createElement("a");
-          a.href = "#"; a.className = b[0]; a.textContent = b[1];
-          a.setAttribute("aria-label", b[2]);
-          a.addEventListener("click", function (e) { e.preventDefault(); b[3](); });
-          kopf.appendChild(a);
-        });
-        ziel.appendChild(kopf);
-        doc.querySelectorAll("main p").forEach(function (p) { ziel.appendChild(document.importNode(p, true)); });
-        ziel.style.opacity = 1;
-        zeichneSpur();
-      }, 250);
-    });
-  }
-
-  function zeichneSpur() {
-    spur.innerHTML = "";
-    weg.slice(0, pos + 1).forEach(function (nr, i) {
-      var a = document.createElement("a");
-      a.href = "#";
-      a.textContent = kenogramm(nr);
-      if (i === pos) a.className = "hier";
-      a.addEventListener("click", function (e) { e.preventDefault(); pos = i; laden(weg[pos]); });
-      spur.appendChild(a);
-    });
-  }
-
-  function weiter() {
-    if (pos === weg.length - 1) weg = weg.concat(neuerWeg());
-    pos += 1;
-    laden(weg[pos]);
-  }
-  function zurueck() { if (pos > 0) { pos -= 1; laden(weg[pos]); } }
-
-  fetch("texts/index.json").then(function (r) { return r.json(); }).then(function (liste) {
-    texte = liste;
-    weiter();
-  });
-})();
-</script>
-
-<script src="/bg.js"></script>
-<script src="/schrift.js"></script>
-<script src="/cursor.js"></script>
+<script src="/archiv.js?v=2"></script>
+<script src="/schrift.js?v=2"></script>
+<script src="/cursor.js?v=2"></script>
 </body>
 </html>

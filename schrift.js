@@ -17,9 +17,9 @@
 
   var st = document.createElement("style");
   st.textContent =
-    ".korn{color:transparent!important;background-image:url(" + c.toDataURL() + ");" +
+    "@media not (forced-colors:active){.korn{color:transparent!important;background-image:url(" + c.toDataURL() + ");" +
     "background-size:" + G + "px " + G + "px;-webkit-background-clip:text;background-clip:text;" +
-    "-webkit-text-fill-color:transparent;image-rendering:pixelated;}" +
+    "-webkit-text-fill-color:transparent;image-rendering:pixelated;}}" +
     ".korn::selection,.korn *::selection{background:rgba(255,255,255,.28);}";
   document.head.appendChild(st);
 
@@ -32,6 +32,8 @@
   function tauglich(el) {
     if (!el || el.nodeType !== 1 || AUS[el.tagName]) return false;
     var s = getComputedStyle(el);
+    // in einer schon rauschenden zeile nicht doppelt auftragen
+    if (s.display === "inline" && el.parentElement.closest(".korn")) return false;
     return s.backgroundImage === "none" && (s.backgroundColor === "rgba(0, 0, 0, 0)" || s.backgroundColor === "transparent");
   }
 
@@ -42,7 +44,10 @@
     var n;
     while ((n = w.nextNode())) {
       var el = n.parentElement;
-      if (!el.classList.contains("korn") && tauglich(el)) { el.classList.add("korn"); schieben(el); }
+      if (!el.classList.contains("korn") && tauglich(el)) {
+        el.classList.add("korn"); schieben(el);
+        el.querySelectorAll(".korn").forEach(function (k) { if (getComputedStyle(k).display === "inline") k.classList.remove("korn"); });
+      }
       else if (neu && el.classList.contains("korn")) schieben(el);
     }
   }

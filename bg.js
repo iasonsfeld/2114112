@@ -1,25 +1,17 @@
 (function () {
-  // feines fernsehrauschen, bei jedem laden neu
+  // feines fernsehrauschen, bei jedem laden neu: eine kachel statt einer ganzen fläche
+  var G = 384, dpr = Math.min(window.devicePixelRatio || 1, 2);
   var c = document.createElement("canvas");
-  c.setAttribute("aria-hidden", "true");
-  c.style.cssText = "position:fixed;top:0;left:0;width:100vw;height:100vh;height:100lvh;z-index:-1;pointer-events:none;image-rendering:pixelated;";
-  document.body.prepend(c);
-
-  var dpr = Math.min(window.devicePixelRatio || 1, 2);
-  var W = Math.min(Math.ceil(Math.max(innerWidth, screen.width || 0) * dpr), 3840);
-  var H = Math.min(Math.ceil(Math.max(innerHeight, screen.height || 0) * dpr), 2400);
-  c.width = W; c.height = H;
-  var ctx = c.getContext("2d");
-  var img = ctx.createImageData(W, H);
-  var d = img.data;
+  c.width = c.height = G;
+  var ctx = c.getContext("2d"), bild = ctx.createImageData(G, G), d = bild.data;
   var basis = 7 + Math.random() * 4;
-
-  for (var i = 0; i < W * H; i++) {
+  for (var i = 0; i < d.length; i += 4) {
     var r = Math.random();
-    var g = basis + r * r * 34;
-    var j = i * 4;
-    d[j] = d[j + 1] = d[j + 2] = g;
-    d[j + 3] = 255;
+    d[i] = d[i + 1] = d[i + 2] = basis + r * r * 34;
+    d[i + 3] = 255;
   }
-  ctx.putImageData(img, 0, 0);
+  ctx.putImageData(bild, 0, 0);
+  var st = document.documentElement.style;
+  st.setProperty("--rauschen", "url(" + c.toDataURL() + ")");
+  st.setProperty("--korngroesse", G / dpr + "px");
 })();

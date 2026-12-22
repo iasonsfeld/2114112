@@ -1,12 +1,11 @@
 <!DOCTYPE html>
 <html lang="de">
-
 <head>
-
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="zeichnung, schrift, kenogrammatik. arbeiten, fragmente & ereignisse.">
-<meta name="theme-color" content="#0c0c0c">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>2114112</title>
+<meta name="description" content="zeichnung, schrift, kenogrammatik. arbeiten, fragmente &amp; ereignisse.">
+<meta name="theme-color" content="#101010">
 <link rel="canonical" href="https://2114112.icu/">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" href="/favicon.png">
@@ -14,304 +13,72 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="2114112">
 <meta property="og:title" content="2114112">
-<meta property="og:description" content="zeichnung, schrift, kenogrammatik. arbeiten, fragmente & ereignisse.">
+<meta property="og:description" content="zeichnung, schrift, kenogrammatik. arbeiten, fragmente &amp; ereignisse.">
 <meta property="og:url" content="https://2114112.icu/">
 <meta property="og:image" content="https://2114112.icu/vorschau.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-
-<title>2114112</title>
-
-<style>
-
-body{
-
-color:white;
-font-family:"Courier New", Courier, monospace;
-margin:40px auto;
-max-width:720px;
-padding:20px;
-line-height:1.75;
-font-size:16px;
-word-wrap:break-word;
-}
-
-header{
-margin-bottom:72px;
-}
-
-.gruppen{
-display:flex;
-justify-content:flex-start;
-gap:56px;
-text-align:left;
-font-size:14px;
-}
-
-.gruppe{
-display:flex;
-flex-direction:column;
-gap:2px;
-}
-
-.gruppe .kopf{
-font-size:11px;
-letter-spacing:2px;
-opacity:0.4;
-margin-bottom:8px;
-}
-
-@media (max-width:600px){
-.gruppen{gap:28px;flex-wrap:wrap;justify-content:flex-start;}
-}
-
-.ereignis{
-margin-top:56px;
-font-size:14px;
-opacity:.85;
-}
-.ereignis .uhr{
-display:block;
-font-size:22px;
-letter-spacing:2px;
-margin-top:6px;
-font-variant-numeric:tabular-nums;
-}
-main{
-max-width:720px;
-}
-
-p{
-margin-bottom:24px;
-}
-
-a{
-color:white;
-text-decoration:none;
-}
-
-a:hover{
-opacity:0.6;
-}
-
-footer{
-margin-top:64px;
-font-size:14px;
-opacity:0.7;
-text-align:center;
-}
-
-/* bild-links */
-
-.image-links{
-margin-top:56px;
-display:flex;
-justify-content:flex-start;
-align-items:center;
-gap:60px;
-}
-
-/* symbole */
-
-.image-links,.image-links *{
--webkit-user-select:none;
-user-select:none;
--webkit-user-drag:none;
--webkit-touch-callout:none;
-}
-
-.symbol{
-position:relative;
-display:block;
-width:44px;
-aspect-ratio:273/844;
-opacity:0.9;
-transition:opacity 0.3s ease;
-filter:drop-shadow(0 0 6px rgba(255,255,255,0.25));
-animation:atmen 8s ease-in-out infinite;
-}
-
-.symbol.face{
-width:240px;
-aspect-ratio:960/378;
-flex-shrink:0;
-animation-duration:11s;
-animation-delay:-4s;
-}
-
-.symbol .teil{
-position:absolute;
-left:0;top:0;width:100%;height:auto;
-display:block;
-}
-
-/* blinzeln */
-.auge{
-transform-origin:50% 55%;
-transition:transform 90ms ease-in;
-}
-.face.blinzeln .auge{
-transform:scaleY(0.06);
-transition:transform 70ms ease-out;
-}
-
-/* gabel weitet sich */
-.gabel-l{transform-origin:100% 100%;transition:transform 1.6s cubic-bezier(.3,.6,.2,1);}
-.gabel-r{transform-origin:0% 100%;transition:transform 1.6s cubic-bezier(.3,.6,.2,1);}
-.figur.weiten .gabel-l{transform:rotate(-9deg);}
-.figur.weiten .gabel-r{transform:rotate(9deg);}
-
-@keyframes atmen{
-0%,100%{transform:translate(0,0) rotate(0deg) scale(1);filter:drop-shadow(0 0 5px rgba(255,255,255,0.2));}
-25%{transform:translate(2px,-4px) rotate(1.2deg) scale(1.015);}
-50%{transform:translate(0,-6px) rotate(0deg) scale(1.03);filter:drop-shadow(0 0 10px rgba(255,255,255,0.38));}
-75%{transform:translate(-2px,-3px) rotate(-1.2deg) scale(1.015);}
-}
-
-@media (prefers-reduced-motion:reduce){
-.symbol{animation:none;}
-.auge,.gabel-l,.gabel-r{transition:none;}
-}
-
-.image-links a:hover .symbol{
-opacity:0.5;
-}
-
-/* mobile layout */
-
-@media (max-width:600px){
-body{
-margin:20px;
-padding:10px;
-font-size:18px;
-line-height:1.85;
-}
-
-.symbol.face{
-width:180px;
-}
-
-}
-
-a:focus-visible{outline:1px dotted white;outline-offset:4px;}
-
-</style>
-
-<link rel="stylesheet" href="/stil.css">
+<link rel="stylesheet" href="/stil.css?v=2">
+<script src="/bg.js?v=2"></script>
 </head>
+<body class="start">
 
-<body>
-
-<header>
-
-<nav class="gruppen">
-
-<div class="gruppe">
-<a href="gallery/">gallery</a>
-<a href="archive.html">archive</a>
-<a href="chronik.html">chronik</a>
-</div>
-
-<div class="gruppe">
-<a href="https://www.instagram.com/iyustrom/" target="_blank" rel="noopener">@iyustrom</a>
-<a href="https://www.tiktok.com/@lastmedium" target="_blank" rel="noopener">@lastmedium</a>
-<a href="https://x.com/flusstheorem" target="_blank" rel="noopener">@flusstheorem</a>
-<a href="https://soundcloud.com/53da" target="_blank" rel="noopener">/seda</a>
-</div>
-
-<div class="gruppe">
-<a href="https://synkhron.icu/" target="_blank" rel="noopener">synkhron.icu</a>
-<a href="https://www.instagram.com/lichtungn/" target="_blank" rel="noopener">@lichtungn</a>
-<a href="https://www.instagram.com/mauswa1d/" target="_blank" rel="noopener">@mauswa1d</a>
-</div>
-
+<div class="spalte">
+<nav class="nav" aria-label="seiten">
+<a href="/" aria-current="page">current</a>
+<a href="/gallery/">gallery</a>
+<a href="/archive.html">archive</a>
+<a href="/chronik.html">chronik</a>
 </nav>
 
-<!-- bild-portale -->
-
-<div class="image-links">
-
+<div class="portale">
 <a href="https://www.instagram.com/iyustream/" target="_blank" rel="noopener">
 <span class="symbol figur" role="img" aria-label="strichfigur, Instagram @iyustream">
-<img src="symbole/figur_rest.png" alt="" class="teil" draggable="false">
-<img src="symbole/gabel_l.png" alt="" draggable="false" class="teil gabel-l" style="left:0;top:0;width:49.817%;">
-<img src="symbole/gabel_r.png" alt="" draggable="false" class="teil gabel-r" style="left:49.817%;top:0;width:50.183%;">
+<img src="/symbole/figur_rest.png" alt="" class="teil" draggable="false">
+<img src="/symbole/gabel_l.png" alt="" draggable="false" class="teil gabel-l" style="left:0;top:0;width:49.817%;">
+<img src="/symbole/gabel_r.png" alt="" draggable="false" class="teil gabel-r" style="left:49.817%;top:0;width:50.183%;">
 </span>
 </a>
 
 <a href="https://www.instagram.com/tsnevtbl/" target="_blank" rel="noopener">
 <span class="symbol face" role="img" aria-label="gesicht, Instagram @tsnevtbl">
-<img src="symbole/gesicht_rest.png" alt="" class="teil" draggable="false">
-<img src="symbole/auge_l.png" alt="" draggable="false" class="teil auge" style="left:0;top:7.937%;width:35.938%;">
-<img src="symbole/auge_r.png" alt="" draggable="false" class="teil auge" style="left:59.896%;top:7.937%;width:40.104%;">
+<img src="/symbole/gesicht_rest.png" alt="" class="teil" draggable="false">
+<img src="/symbole/auge_l.png" alt="" draggable="false" class="teil auge" style="left:0;top:7.937%;width:35.938%;">
+<img src="/symbole/auge_r.png" alt="" draggable="false" class="teil auge" style="left:59.896%;top:7.937%;width:40.104%;">
 </span>
 </a>
-
 </div>
 
-</header>
-
-<main>
-
+<main class="text">
+<div class="kenogramm"><a id="zeichen" href="/archive.html#005">○○○○○○△□</a></div>
 <p id="neuestes">
 in meontischen gründen agieren bedeutet, dass wir uns nicht an scheinbar objektiven dimensionen kontingenter welten orientieren, um nicht ihren gravitationen zu verfallen. erst die verwirklichung eines übergangs erschafft sender & empfänger gleichzeitig. wenn antworten erwartet werden, glauben wir noch an die existenz eines empfängers, dann glauben wir noch an die existenz eines senders.
 </p>
-
 </main>
 
 <section id="ereignisse" aria-label="ereignisse"></section>
 
-<script>
-(function () {
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  var face = document.querySelector(".symbol.face");
-  var figur = document.querySelector(".symbol.figur");
-  function zufall(a, b) { return a + Math.random() * (b - a); }
+<nav class="verweise" aria-label="verweise">
+<div>
+<a href="https://www.instagram.com/iyustrom/" target="_blank" rel="noopener">@iyustrom</a>
+<a href="https://www.tiktok.com/@lastmedium" target="_blank" rel="noopener">@lastmedium</a>
+<a href="https://x.com/flusstheorem" target="_blank" rel="noopener">@flusstheorem</a>
+<a href="https://soundcloud.com/53da" target="_blank" rel="noopener">/seda</a>
+</div>
+<div>
+<a href="https://synkhron.icu/" target="_blank" rel="noopener">synkhron.icu</a>
+<a href="https://www.instagram.com/lichtungn/" target="_blank" rel="noopener">@lichtungn</a>
+<a href="https://www.instagram.com/mauswa1d/" target="_blank" rel="noopener">@mauswa1d</a>
+</div>
+</nav>
+</div>
 
-  function blinzeln() {
-    face.classList.add("blinzeln");
-    setTimeout(function () {
-      face.classList.remove("blinzeln");
-      // manchmal doppelt
-      if (Math.random() < 0.2) setTimeout(function () {
-        face.classList.add("blinzeln");
-        setTimeout(function () { face.classList.remove("blinzeln"); }, 120);
-      }, 180);
-    }, 130);
-    setTimeout(blinzeln, zufall(2500, 7000));
-  }
+<a class="fenster" id="fenster" href="/gallery/" aria-label="arbeit öffnen"><img id="ausschnitt" alt=""></a>
 
-  function weiten() {
-    figur.classList.add("weiten");
-    setTimeout(function () { figur.classList.remove("weiten"); }, zufall(1800, 3200));
-    setTimeout(weiten, zufall(6000, 14000));
-  }
-
-  if (face) setTimeout(blinzeln, zufall(1200, 3000));
-  if (figur) setTimeout(weiten, zufall(2500, 6000));
-})();
-</script>
-<script>
-(function () {
-})();
-</script>
-<script>
-(function () {
-  // startseite zeigt immer das zuletzt abgelegte fragment
-  var p = document.getElementById("neuestes");
-  fetch("texts/index.json").then(function (r) { return r.json(); }).then(function (liste) {
-    return fetch("texts/" + liste[liste.length - 1] + ".html");
-  }).then(function (r) { return r.text(); }).then(function (html) {
-    var neu = new DOMParser().parseFromString(html, "text/html").querySelector("main p");
-    if (neu && neu.textContent.trim() !== p.textContent.trim()) p.innerHTML = neu.innerHTML;
-  }).catch(function () {});
-})();
-</script>
-<script src="/ereignisse.js"></script>
-<script src="/bg.js"></script>
-<script src="/schrift.js"></script>
-<script src="/cursor.js"></script>
+<script src="/start.js?v=2"></script>
+<script src="/ereignisse.js?v=2"></script>
+<script src="/schrift.js?v=2"></script>
+<script src="/cursor.js?v=2"></script>
 </body>
-
 </html>
