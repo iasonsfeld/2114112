@@ -5,6 +5,14 @@
   function zwei(n) { return (n < 10 ? "0" : "") + n; }
   function kurz(z) { return z.replace(/\.\d{4}/, "."); }
 
+  // chronik: datum immer gleich, aus start & ende: 02.12. / 18.–20.12. / 28.11.–03.12.
+  function datum(e) {
+    var a = e.start.slice(0, 10).split("-"), b = (e.ende || e.start).slice(0, 10).split("-");
+    var ende = b[2] + "." + b[1] + ".";
+    if (a.join() === b.join()) return ende;
+    return a[2] + "." + (a[1] === b[1] ? "" : a[1] + ".") + "–" + ende;
+  }
+
   function zustand(e) {
     var s = Date.parse(e.start);
     if (e.ende) return jetzt > Date.parse(e.ende) ? "vorbei" : (jetzt >= s ? "laeuft" : "kommt");
@@ -45,7 +53,7 @@
         var z = document.createElement("div");
         z.className = "eintrag";
         z.innerHTML = '<span class="wann"></span><span class="was">' + e.was + '</span><span class="wo"></span>';
-        z.querySelector(".wann").textContent = kurz(e.zeit).replace(/\s\d\d:\d\d$/, "").replace(/\s\d+–\d+ uhr$/, "");
+        z.querySelector(".wann").textContent = datum(e);
         z.querySelector(".wo").textContent = e.ort;
         chronik.appendChild(z);
       });
