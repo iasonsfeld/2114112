@@ -228,6 +228,7 @@ scrollbar-width:none;
 .band .reihe a,.raster a{position:relative;}
 .modell{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .5s var(--weich);}
 .modell.da{opacity:1;}
+img.ruht{position:absolute;opacity:0;}
 .reihe a:has(.modell),.raster a:has(.modell){background:none;}
 .reihe .modell,.raster .modell{pointer-events:none;}
 .buehne .modell{touch-action:none;}

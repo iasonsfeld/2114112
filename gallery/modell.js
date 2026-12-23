@@ -1,4 +1,4 @@
-// 3d-ansicht ohne bibliothek: ein körper, ein licht, langsame drehung.
+// 3d-ansicht ohne bibliothek: ein körper, ein licht, langsame drehung um eine zufällig wandernde achse.
 // modell(huelle, url, { frei: true }) – frei: ziehen dreht, rad oder zwei finger zoomen
 // datei: punktzahl, indexzahl (uint32), punkte (4×int16), normalen + verschattung (4×int8), indizes (uint16)
 var modell = (function () {
@@ -13,9 +13,8 @@ var modell = (function () {
     }).catch(function (e) { delete geladen[url]; throw e; }));
   }
 
-  var ECKE = "attribute vec3 p;attribute vec4 n;uniform vec4 d;uniform vec3 s;varying vec3 N,P;varying float A;" +
-    "vec3 dreh(vec3 v){v=vec3(d.x*v.x+d.y*v.z,v.y,d.x*v.z-d.y*v.x);return vec3(v.x,d.z*v.y-d.w*v.z,d.w*v.y+d.z*v.z);}" +
-    "void main(){N=dreh(n.xyz);A=n.w;P=dreh(p);float z=5.-P.z;gl_Position=vec4(P.xy*s.xy*s.z*4.8,(z-3.5)/1.5*z-z,z);}";
+  var ECKE = "attribute vec3 p;attribute vec4 n;uniform mat3 d;uniform vec3 s;varying vec3 N,P;varying float A;" +
+    "void main(){N=d*n.xyz;A=n.w;P=d*p;float z=5.-P.z;gl_Position=vec4(P.xy*s.xy*s.z*4.8,(z-3.5)/1.5*z-z,z);}";
   var FLAECHE = "precision highp float;varying vec3 N,P;varying float A;" +
     "void main(){vec3 n=normalize(N),b=normalize(vec3(0.,0.,5.)-P);" +
     "float l=max(0.,dot(n,normalize(vec3(-.45,.7,.6)))*.8+.2),k=pow(1.-max(0.,dot(n,b)),3.);" +
@@ -28,10 +27,28 @@ var modell = (function () {
     var gl = c.getContext("webgl", { antialias: true, alpha: true });
     if (!gl) return null;
     var ruhig = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    var daten, ort, zahl = 0, dreh = 0.6, neig = 0.3, zoom = 1, zZoom = 1, vd = 0, vn = 0;
+    var daten, ort, zahl = 0, zoom = 1, zZoom = 1;
+    // lage (3×3, spaltenweise) und drehgeschwindigkeit um die bildachsen
+    var lage = [1, 0, 0, 0, 1, 0, 0, 0, 1], v = [0, 0, 0];
+    var z1 = Math.random() * 6.283, z2 = Math.random() * 6.283, sinn = Math.random() < 0.5 ? -1 : 1, uhr = 0;
     var sichtbar = true, aus = false, laeuft = false, zuletzt = 0, neu = true;
     c.className = "modell";
     huelle.appendChild(c);
+
+    function drehen(x, y, z) {
+      var w = Math.hypot(x, y, z);
+      if (w < 1e-7) return;
+      x /= w; y /= w; z /= w;
+      var c = Math.cos(w), s = Math.sin(w);
+      for (var i = 0; i < 9; i += 3) {
+        var a = lage[i], b = lage[i + 1], d = lage[i + 2], k = (x * a + y * b + z * d) * (1 - c);
+        a = [a * c + (y * d - z * b) * s + x * k, b * c + (z * a - x * d) * s + y * k, d * c + (x * b - y * a) * s + z * k];
+        w = Math.hypot(a[0], a[1], a[2]);
+        lage[i] = a[0] / w; lage[i + 1] = a[1] / w; lage[i + 2] = a[2] / w;
+      }
+    }
+    if (!(wahl && wahl.fest)) for (var i = 0; i < 3; i++) drehen(Math.random() * 6 - 3, Math.random() * 6 - 3, Math.random() * 6 - 3);
+    else { drehen(0, 0.6, 0); drehen(0.3, 0, 0); }
 
     function bauen() {
       var prog = gl.createProgram();
@@ -61,10 +78,10 @@ var modell = (function () {
       neu = true; los();
     }
     function zeichnen() {
-      var b = c.width, h = c.height, m = Math.min(h * 0.94, b * 1.22);
+      var b = c.width, h = c.height, m = Math.min(b, h) * 0.96;
       gl.viewport(0, 0, b, h);
       gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-      gl.uniform4f(ort.d, Math.cos(dreh), Math.sin(dreh), Math.cos(neig), Math.sin(neig));
+      gl.uniformMatrix3fv(ort.d, false, lage);
       gl.uniform3f(ort.s, m / b, m / h, zoom);
       gl.drawElements(gl.TRIANGLES, zahl, gl.UNSIGNED_SHORT, 0);
     }
@@ -76,17 +93,19 @@ var modell = (function () {
       zuletzt = t;
       if (!finger.size) {
         // schwung läuft aus, danach wieder die eigene langsame drehung
-        var k = 1 - Math.exp(-s * 2.2);
-        vd += ((ruhig ? 0 : 0.28) - vd) * k; vn -= vn * k;
-        dreh += vd * s; neigen(vn * s);
+        var k = 1 - Math.exp(-s * 2.2), r = ruhig ? 0 : 0.32;
+        uhr += s;
+        var w = z1 + uhr * 0.07 * sinn;
+        v[0] += (r * Math.cos(w) - v[0]) * k; v[1] += (r * Math.sin(w) - v[1]) * k;
+        v[2] += (r * 0.5 * Math.sin(z2 + uhr * 0.11) - v[2]) * k;
+        drehen(v[0] * s, v[1] * s, v[2] * s);
       }
       zoom += (zZoom - zoom) * (1 - Math.exp(-s * 11));
       zeichnen(); neu = false;
-      if (ruhig && !finger.size && Math.abs(vd) + Math.abs(vn) + Math.abs(zZoom - zoom) < 0.002) { laeuft = false; zuletzt = 0; return; }
+      if (ruhig && !finger.size && Math.abs(v[0]) + Math.abs(v[1]) + Math.abs(zZoom - zoom) < 0.002) { laeuft = false; zuletzt = 0; return; }
       requestAnimationFrame(bild);
     }
     function los() { if (!laeuft && zahl) { laeuft = true; requestAnimationFrame(bild); } }
-    function neigen(w) { neig = Math.max(-1.5, Math.min(1.5, neig + w)); }
     function zoomen(f) { zZoom = Math.max(0.7, Math.min(4, zZoom * f)); los(); }
 
     var finger = new Map(), weite = 0, wann = 0;
@@ -97,7 +116,7 @@ var modell = (function () {
         if (e.button) return;
         c.setPointerCapture(e.pointerId);
         finger.set(e.pointerId, { x: e.clientX, y: e.clientY });
-        vd = vn = 0; wann = e.timeStamp;
+        v = [0, 0, 0]; wann = e.timeStamp;
         if (finger.size === 2) weite = abstand();
         los();
       });
@@ -111,15 +130,15 @@ var modell = (function () {
         if (finger.size > 2) return;
         var f = 4 / Math.min(c.clientWidth, c.clientHeight) / Math.max(1, zoom), s = Math.max(0.004, (e.timeStamp - wann) / 1000);
         wann = e.timeStamp;
-        dreh += dx * f; neigen(dy * f);
-        vd = Math.max(-6, Math.min(6, vd * 0.6 + dx * f / s * 0.4)); vn = Math.max(-6, Math.min(6, vn * 0.6 + dy * f / s * 0.4));
+        drehen(dy * f, dx * f, 0);
+        v = [Math.max(-6, Math.min(6, v[0] * 0.6 + dy * f / s * 0.4)), Math.max(-6, Math.min(6, v[1] * 0.6 + dx * f / s * 0.4)), 0];
       });
       ["pointerup", "pointercancel"].forEach(function (n) {
         c.addEventListener(n, function (e) {
           e.stopPropagation();
           finger.delete(e.pointerId);
           // wer vor dem loslassen innehält, lässt den körper ruhig stehen
-          if (e.timeStamp - wann > 80) vd = vn = 0;
+          if (e.timeStamp - wann > 80) v = [0, 0, 0];
           los();
         });
       });
@@ -138,11 +157,11 @@ var modell = (function () {
     laden(url).then(function (d) {
       if (aus) return;
       daten = d; bauen(); groesse();
-      requestAnimationFrame(function () { c.classList.add("da"); if (wahl && wahl.bereit) wahl.bereit(); });
-    }).catch(function () {});
+      requestAnimationFrame(function () { c.classList.add("da"); });
+    }).catch(function () { if (!aus && wahl && wahl.fehler) wahl.fehler(); });
 
     return {
-      dreh: function (x, y) { vd = x * 1.6; vn = y * 1.6; los(); },
+      dreh: function (x, y) { v = [y * 1.6, x * 1.6, 0]; los(); },
       zoom: zoomen,
       ende: function () {
         aus = true; masse.disconnect(); sicht.disconnect(); c.remove();

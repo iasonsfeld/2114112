@@ -4,14 +4,16 @@ var vorschau = (function () {
     liste.forEach(function (e) {
       if (!e.isIntersecting) return;
       waechter.unobserve(e.target);
-      e.target.src = e.target.dataset.src;
-      if (e.target.dataset.modell) lebendig(e.target);
+      if (!lebendig(e.target)) e.target.src = e.target.dataset.src;
     });
   }, { rootMargin: "250px" });
-  // räumliche werke: das standbild macht der drehenden ansicht platz
+  // räumliche werke drehen sich; das standbild kommt nur, wenn 3d nicht geht
   function lebendig(img) {
-    if (!img.parentElement || typeof modell === "undefined") return;
-    modell(img.parentElement, img.dataset.modell, { bereit: function () { img.style.opacity = 0; } });
+    var ort = img.dataset.modell, da = ort && img.parentElement && modell(img.parentElement, ort, {
+      fehler: function () { da.ende(); img.classList.remove("ruht"); img.src = img.dataset.src; }
+    });
+    if (da) img.classList.add("ruht");
+    return da;
   }
   return function (serie, werk) {
     var img = document.createElement("img"), gif = serie.endung === "gif";
