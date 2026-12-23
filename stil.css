@@ -73,11 +73,16 @@ letter-spacing:4px;
 .kenogramm > span,.kenogramm > a{opacity:.62;}
 .kenogramm > a:hover{opacity:1;}
 .kenogramm button{
+flex:none;
 color:var(--schrift);
 letter-spacing:0;
-padding:8px 10px;
-margin:-8px 0;
+position:relative;
+padding:12px 8px 12px 0;
+margin:-12px 0;
 }
+.kenogramm button::before{content:"";position:absolute;inset:-6px -12px;}
+/* < hängt im seitenrand, die zeichen bleiben auf der textkante */
+.kenogramm button:first-child{width:14px;margin-left:-18px;padding:12px 0;}
 .kenogramm button:hover{opacity:.55;}
 .kenogramm button[disabled]{opacity:.25;}
 

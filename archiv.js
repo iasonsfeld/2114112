@@ -45,7 +45,7 @@
       zk.textContent = kenogramm(nr);
       var z = knopf("<", "zurück", zurueck), w = knopf(">", "weiter", weiter);
       z.disabled = pos === 0;
-      kopf.append(zk, z, w);
+      kopf.append(z, zk, w);
       ziel.replaceChildren(kopf);
       new DOMParser().parseFromString(e[0], "text/html").querySelectorAll("main p").forEach(function (p) {
         ziel.appendChild(document.importNode(p, true));
