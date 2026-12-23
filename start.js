@@ -8,7 +8,7 @@
     if (zeichen.hash === "#" + nr) return;
     return fetch("/texts/" + nr + ".html").then(function (r) { return r.text(); }).then(function (html) {
       var doc = new DOMParser().parseFromString(html, "text/html");
-      p.innerHTML = doc.querySelector("main p").innerHTML;
+      p.replaceChildren.apply(p, doc.querySelectorAll("main p"));
       zeichen.textContent = doc.querySelector("h1").textContent;
       zeichen.href = "/archive.html#" + nr;
     });
