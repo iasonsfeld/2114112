@@ -14,19 +14,6 @@
     });
   }).catch(function () {});
 
-  // fenster: ein langsam wandernder, immer anderer ausschnitt der zeichnung, die gerade entsteht
-  var img = document.getElementById("ausschnitt");
-  var x = Math.random() < 0.5 ? 1 : -1, y = Math.random() < 0.5 ? 1 : -1;
-  img.style.objectPosition = zufall(0, 100) + "% " + zufall(0, 100) + "%";
-  img.style.setProperty("--ax", zufall(10, 21) * x + "%");
-  img.style.setProperty("--ay", zufall(6, 21) * y + "%");
-  img.style.setProperty("--bx", -zufall(10, 21) * x + "%");
-  img.style.setProperty("--by", -zufall(6, 21) * y + "%");
-  img.onload = function () { img.classList.add("da"); };
-  // ältere browser ohne avif
-  img.onerror = function () { img.onerror = null; img.src = "/aktuell.jpg"; };
-  img.src = "/aktuell.avif";
-
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   var figur = document.querySelector(".figur");
   // gabel weitet sich: das ganze bild wird zeilenweise gebogen, nach oben immer stärker,
@@ -36,10 +23,11 @@
   function zeichne(t) {
     stift.setTransform(1, 0, 0, 1, 0, 0);
     stift.clearRect(0, 0, blatt.width, blatt.height);
-    stift.translate(B * 0.5, H * 0.1);
+    stift.imageSmoothingEnabled = false; // nur ganze pixel, sonst wird die gabel grau
+    stift.translate(137, 84);
     stift.drawImage(bild, 0, ANSATZ, B, H - ANSATZ, 0, ANSATZ, B, H - ANSATZ);
     for (var y = 0; y < ANSATZ; y++) {
-      var h = 1 - y / ANSATZ, d = WEITE * t * Math.pow(h, 1.6);
+      var h = 1 - y / ANSATZ, d = Math.round(WEITE * t * Math.pow(h, 1.6));
       if (d) stift.drawImage(bild, MITTE - 1, y, 2, 1, MITTE - d - 1, y, 2 * d + 2, 1);
       stift.drawImage(bild, 0, y, MITTE, 1, -d, y, MITTE, 1);
       stift.drawImage(bild, MITTE, y, B - MITTE, 1, MITTE + d, y, B - MITTE, 1);
