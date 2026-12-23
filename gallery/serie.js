@@ -2,7 +2,7 @@
   var MAX = 12, NAH = 3.5;
   function $(id) { return document.getElementById(id); }
   var betr = $("betrachter"), buehne = $("buehne"), bild = $("gross"), nameEl = $("name");
-  var serie, werke = [], index = 0, endung = "jpg", vorher = null, lauf = 0;
+  var serie, werke = [], index = 0, endung = "jpg", vorher = null, lauf = 0, raum = null;
 
   function pfad(w, art) {
     return "/gallery/serien/" + serie.id + "/" + art + w.id + "." + (art === "gross/" ? "jpg" : endung);
@@ -82,7 +82,15 @@
     index = (i + werke.length) % werke.length;
     var w = werke[index], dieser = ++lauf;
     scharf = false;
+    if (raum) { raum.ende(); raum = null; }
     history.replaceState(history.state, "", "#" + encodeURIComponent(w.id));
+    if (w.modell && (raum = modell(buehne, pfad(w, "").replace(/\w+$/, "bin"), { frei: true }))) {
+      nameEl.textContent = w.titel || "";
+      var leer = new Image();
+      leer.id = bild.id; leer.alt = "";
+      bild.replaceWith(leer); bild = leer;
+      return;
+    }
     var neu = new Image();
     neu.src = pfad(w, "");
     bild.style.opacity = 0;
@@ -111,6 +119,7 @@
   function zu() {
     if (!betr.classList.contains("offen")) return;
     lauf++;
+    if (raum) { var alt = raum; raum = null; setTimeout(alt.ende, 400); }
     betr.classList.remove("offen");
     document.documentElement.style.overflow = "";
     var kachel = $("raster").children[index];
@@ -131,6 +140,9 @@
     if (!betr.classList.contains("offen") || e.altKey || e.ctrlKey || e.metaKey) return;
     var m = [buehne.clientWidth / 2, buehne.clientHeight / 2];
     if (e.key === "Escape") schliessen();
+    else if (raum && /^[+=-]$/.test(e.key)) raum.zoom(e.key === "-" ? 1 / 1.4 : 1.4);
+    else if (raum && /^Arrow(Up|Down)$/.test(e.key)) raum.dreh(0, e.key === "ArrowUp" ? -1 : 1);
+    else if (raum && werke.length < 2 && /^Arrow/.test(e.key)) raum.dreh(e.key === "ArrowLeft" ? -1 : 1, 0);
     else if (e.key === "ArrowRight") zeigen(index + 1);
     else if (e.key === "ArrowLeft") zeigen(index - 1);
     else if (e.key === "+" || e.key === "=") { zoomen(zz * 1.6, m[0], m[1]); gleiten(); }

@@ -19,7 +19,7 @@
   fetch("/gallery/serien.json").then(function (r) { return r.json(); }).then(function (serien) {
     var alle = [];
     serien.forEach(function (s) {
-      if (s.endung !== "gif") s.werke.forEach(function (w) { alle.push([s, w]); });
+      if (s.endung !== "gif") s.werke.forEach(function (w) { if (!w.modell) alle.push([s, w]); });
     });
     var wahl = alle[Math.floor(Math.random() * alle.length)], s = wahl[0], w = wahl[1];
     var x = Math.random() < 0.5 ? 1 : -1, y = Math.random() < 0.5 ? 1 : -1;
