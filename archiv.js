@@ -5,7 +5,9 @@
     if (p.length === LAENGE) { kenogramme.push(p.map(function (v) { return ZEICHEN[v]; }).join("")); return; }
     for (var v = 0; v <= m + 1; v++) erzeuge(p.concat(v), Math.max(m, v));
   })([0], 0);
-  function kenogramm(nr) { return kenogramme[parseInt(nr, 10) - 1] || nr; }
+  // weite schritte durch die folge (1253 ist teilerfremd zu 4140): benachbarte texte sehen
+  // verschieden aus, und keine form kommt zweimal vor
+  function kenogramm(nr) { return kenogramme[parseInt(nr, 10) * 1253 % kenogramme.length]; }
 
   var ziel = document.getElementById("zufall"), spur = document.getElementById("spur");
   var texte = [], weg = [], pos = -1, lauf = 0;
