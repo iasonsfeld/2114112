@@ -93,11 +93,11 @@ var modell = (function () {
       zuletzt = t;
       if (!finger.size) {
         // schwung läuft aus, danach wieder die eigene langsame drehung
-        var k = 1 - Math.exp(-s * 2.2), r = ruhig ? 0 : 0.32;
+        var k = 1 - Math.exp(-s * 2.2), r = ruhig ? 0 : 0.16;
         uhr += s;
-        var w = z1 + uhr * 0.07 * sinn;
+        var w = z1 + uhr * 0.035 * sinn;
         v[0] += (r * Math.cos(w) - v[0]) * k; v[1] += (r * Math.sin(w) - v[1]) * k;
-        v[2] += (r * 0.5 * Math.sin(z2 + uhr * 0.11) - v[2]) * k;
+        v[2] += (r * 0.5 * Math.sin(z2 + uhr * 0.055) - v[2]) * k;
         drehen(v[0] * s, v[1] * s, v[2] * s);
       }
       zoom += (zZoom - zoom) * (1 - Math.exp(-s * 11));
