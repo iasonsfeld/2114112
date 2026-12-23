@@ -19,7 +19,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="/stil.css?v=8">
+<link rel="stylesheet" href="/stil.css?v=9">
 <script src="/bg.js?v=3"></script>
 <link rel="preload" href="/gallery/serien.json" as="fetch" crossorigin>
 <script type="speculationrules">{"prefetch":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
@@ -40,17 +40,20 @@
 </main>
 
 <div class="betrachter" id="betrachter" tabindex="-1" role="dialog" aria-modal="true" aria-label="werk">
-<div class="buehne" id="buehne"><img id="gross" alt=""></div>
+<div class="buehne" id="buehne">
+<img id="gross" alt="">
+<button class="nachbar" id="zurueck" aria-label="vorheriges werk"><img alt=""></button>
+<button class="nachbar" id="weiter" aria-label="nächstes werk"><img alt=""></button>
+</div>
 <div class="leiste">
 <span id="name" aria-live="polite"></span>
-<span><button id="zurueck" aria-label="vorheriges werk">&lt;</button><button id="weiter" aria-label="nächstes werk">&gt;</button></span>
 <button id="zu" aria-label="schließen">×</button>
 </div>
 </div>
 
-<script src="/gallery/modell.js?v=2"></script>
+<script src="/gallery/modell.js?v=3"></script>
 <script src="/gallery/bild.js?v=5"></script>
-<script src="/gallery/serie.js?v=4"></script>
+<script src="/gallery/serie.js?v=5"></script>
 <script src="/schrift.js?v=3"></script>
 <script src="/cursor.js?v=3"></script>
 </body>

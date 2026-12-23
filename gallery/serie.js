@@ -3,9 +3,54 @@
   function $(id) { return document.getElementById(id); }
   var betr = $("betrachter"), buehne = $("buehne"), bild = $("gross"), nameEl = $("name");
   var serie, werke = [], index = 0, endung = "jpg", vorher = null, lauf = 0, raum = null;
+  var links = $("zurueck"), rechts = $("weiter");
 
   function pfad(w, art) {
     return "/gallery/serien/" + serie.id + "/" + art + w.id + "." + (art === "gross/" ? "jpg" : endung);
+  }
+
+  function nr(i) { return (i + werke.length) % werke.length; }
+
+  /* reihe: das werk in der mitte, die nachbarn angeschnitten daneben */
+  function masse() {
+    var eng = buehne.clientWidth < 700, ab = eng ? 16 : 56, rand = werke.length > 1 ? ab + (eng ? 22 : 72) : (eng ? 12 : 24);
+    return { ab: ab, rand: rand, b: buehne.clientWidth - 2 * rand, h: buehne.clientHeight - (eng ? 24 : 48) };
+  }
+  function breite(w, m) { return Math.min(m.b, m.h * (w.v || 1)); }
+  // abstand von mitte zu mitte
+  function weg(n) {
+    var m = masse(), w = werke[nr(index + n)], b = breite(w, m);
+    // freigestellte körper: leeren rand des standbilds abziehen, damit am rand etwas zu sehen ist
+    var leer = w.luft ? b * w.luft[n > 0 ? 0 : 1] + m.ab : 0;
+    return breite(werke[index], m) / 2 + m.ab + b / 2 - leer;
+  }
+  function klein(img, w) {
+    var ort = "/gallery/serien/" + serie.id + "/";
+    img.onerror = function () { img.onerror = null; img.src = endung === "gif" ? pfad(w, "") : ort + "klein/" + w.id + ".jpg"; };
+    img.src = ort + "klein/" + w.id + (endung === "gif" ? ".webp" : ".avif");
+    return img;
+  }
+  function legen() {
+    if (werke.length < 2) return;
+    var m = masse();
+    [[links, -1], [rechts, 1]].forEach(function (p) {
+      var w = werke[nr(index + p[1])], b = breite(w, m), h = b / (w.v || 1), k = p[0], i = k.firstElementChild;
+      k.style.width = b + "px"; k.style.height = h + "px";
+      k.style.left = buehne.clientWidth / 2 + p[1] * weg(p[1]) - b / 2 + "px";
+      k.style.top = (buehne.clientHeight - h) / 2 + "px";
+      if (i.dataset.id !== w.id) { i.dataset.id = w.id; klein(i, w); }
+    });
+  }
+  function reihe() { return [links, rechts, raum ? raum.flaeche : bild]; }
+  function ziehen(dx) { reihe().forEach(function (e) { e.style.translate = dx ? dx + "px" : ""; }); }
+  // alles gleitet von der verschiebung dx an seinen platz
+  function rollen(dx, dunkel) {
+    ziehen(0);
+    if (ruhig.matches || !dx || !bild.animate) return;
+    reihe().forEach(function (e, i) {
+      e.animate([{ translate: dx + "px" }, { translate: "0px" }], { duration: 520, easing: "cubic-bezier(.22,.8,.26,1)" });
+      if (i === 2 && dunkel && !raum) e.animate([{ opacity: 0.28 }, { opacity: 1 }], { duration: 420, easing: "ease-out" });
+    });
   }
 
   /* zoom: basis = maß, bei dem das bild auf die bühne passt.
@@ -19,6 +64,7 @@
   }
   function zielen(nz, nx, ny) {
     zz = Math.max(1, Math.min(MAX, nz));
+    betr.classList.toggle("nah", zz > 1.01);
     zx = klemmen(nx, bild.naturalWidth * basis * zz, buehne.clientWidth);
     zy = klemmen(ny, bild.naturalHeight * basis * zz, buehne.clientHeight);
     if (zz > 1.4) schaerfen();
@@ -56,57 +102,70 @@
       ort(py, buehne.clientHeight, bild.naturalHeight * basis * zz));
   }
   function einpassen() {
+    legen();
     if (!bild.naturalWidth) return;
-    var luft = buehne.clientWidth < 700 ? 24 : 48;
-    basis = Math.min((buehne.clientWidth - luft) / bild.naturalWidth, (buehne.clientHeight - luft) / bild.naturalHeight);
+    var m = masse();
+    basis = Math.min(m.b / bild.naturalWidth, m.h / bild.naturalHeight);
     zielen(1, 0, 0); sofort();
   }
 
+  // schärfere fassung unter das stehende bild schieben, ohne dass sich etwas bewegt
+  function tauschen(url) {
+    var dieser = lauf, g = new Image();
+    g.src = url;
+    return g.decode().then(function () {
+      if (dieser !== lauf || g.naturalWidth <= bild.naturalWidth && endung !== "gif") return;
+      basis *= bild.naturalWidth / g.naturalWidth;
+      g.id = bild.id; g.alt = bild.alt; g.draggable = false;
+      g.style.translate = bild.style.translate;
+      var laufend = bild.getAnimations ? bild.getAnimations() : [];
+      bild.replaceWith(g); bild = g; zeichnen();
+      laufend.forEach(function (n) {
+        if (!n.effect || !n.effect.getKeyframes || n.transitionProperty) return;
+        var neu = g.animate(n.effect.getKeyframes(), n.effect.getTiming());
+        neu.currentTime = n.currentTime;
+      });
+    }).catch(function () {});
+  }
   // volle auflösung erst laden, wenn wirklich hineingezoomt wird
   var scharf = false;
   function schaerfen() {
     if (scharf || serie.gross === false) return;
     scharf = true;
-    var dieser = lauf, g = new Image();
-    g.src = pfad(werke[index], "gross/");
-    g.decode().then(function () {
-      if (dieser !== lauf) return;
-      var faktor = bild.naturalWidth / g.naturalWidth;
-      g.id = bild.id; g.alt = bild.alt; g.draggable = false;
-      bild.replaceWith(g); bild = g;
-      basis *= faktor; zeichnen();
-    }).catch(function () {});
+    tauschen(pfad(werke[index], "gross/"));
   }
 
-  function zeigen(i) {
-    index = (i + werke.length) % werke.length;
+  // n: schritt in der reihe (±1), dx: wie weit der finger sie schon gezogen hat
+  function zeigen(i, n, dx) {
+    var von = n ? n * weg(n) + (dx || 0) : 0;
+    index = nr(i);
     var w = werke[index], dieser = ++lauf;
-    scharf = false;
-    if (raum) { raum.ende(); raum = null; }
     history.replaceState(history.state, "", "#" + encodeURIComponent(w.id));
-    if (w.modell && (raum = modell(buehne, pfad(w, "").replace(/\w+$/, "bin"), { frei: true }))) {
-      nameEl.textContent = w.titel || "";
-      var leer = new Image();
-      leer.id = bild.id; leer.alt = "";
-      bild.replaceWith(leer); bild = leer;
-      return;
-    }
-    var neu = new Image();
-    neu.src = pfad(w, "");
-    bild.style.opacity = 0;
-    nameEl.textContent = w.titel || "";
-    Promise.all([neu.decode(), new Promise(function (r) { setTimeout(r, bild.naturalWidth ? 180 : 0); })]).then(function () {
+    var neu = new Image(), fertig = w.modell ? Promise.resolve() : new Promise(function (r) {
+      neu.onload = r; klein(neu, w);
+    });
+    fertig.then(function () {
       if (dieser !== lauf) return;
-      neu.id = bild.id; neu.alt = w.titel || serie.titel; neu.draggable = false;
-      neu.style.opacity = 0;
+      scharf = false;
+      if (raum) { raum.ende(); raum = null; }
+      betr.classList.remove("nah");
+      nameEl.textContent = w.titel || "";
+      if (w.modell) raum = modell(buehne, pfad(w, "").replace(/\w+$/, "bin"), {
+        frei: true, rand: masse().rand, zoomt: function (nah) { betr.classList.toggle("nah", nah); }
+      });
+      // ohne 3d bleibt das standbild
+      if (w.modell && !raum) neu.src = pfad(w, "");
+      neu.id = bild.id; neu.alt = raum ? "" : w.titel || serie.titel; neu.draggable = false;
       bild.replaceWith(neu); bild = neu;
+      if (w.modell && !raum) neu.onload = einpassen;
       einpassen();
-      bild.offsetWidth;
-      bild.style.opacity = 1;
-      // nachbarn vorladen
-      if (werke.length > 1) [1, -1].forEach(function (n) { new Image().src = pfad(werke[(index + n + werke.length) % werke.length], ""); });
-    }).catch(function () {});
+      rollen(von, true);
+      if (!w.modell) tauschen(pfad(w, ""));
+      // übernächste vorladen, damit die reihe nie leer nachrückt
+      if (werke.length > 3) [2, -2].forEach(function (k) { klein(new Image(), werke[nr(index + k)]); });
+    });
   }
+  function blaettern(n, dx) { if (werke.length > 1) zeigen(index + n, n, dx); }
 
   function oeffnen(i, direkt) {
     vorher = document.activeElement;
@@ -133,8 +192,9 @@
   addEventListener("popstate", function () { if (!(history.state && history.state.werk)) zu(); });
 
   $("zu").onclick = schliessen;
-  $("weiter").onclick = function () { zeigen(index + 1); };
-  $("zurueck").onclick = function () { zeigen(index - 1); };
+  // maus und finger laufen über die bühne, hier nur die tastatur
+  rechts.onclick = function (e) { if (!e.detail) blaettern(1); };
+  links.onclick = function (e) { if (!e.detail) blaettern(-1); };
 
   addEventListener("keydown", function (e) {
     if (!betr.classList.contains("offen") || e.altKey || e.ctrlKey || e.metaKey) return;
@@ -143,13 +203,14 @@
     else if (raum && /^[+=-]$/.test(e.key)) raum.zoom(e.key === "-" ? 1 / 1.4 : 1.4);
     else if (raum && /^Arrow(Up|Down)$/.test(e.key)) raum.dreh(0, e.key === "ArrowUp" ? -1 : 1);
     else if (raum && werke.length < 2 && /^Arrow/.test(e.key)) raum.dreh(e.key === "ArrowLeft" ? -1 : 1, 0);
-    else if (e.key === "ArrowRight") zeigen(index + 1);
-    else if (e.key === "ArrowLeft") zeigen(index - 1);
+    else if (e.key === "ArrowRight") blaettern(1);
+    else if (e.key === "ArrowLeft") blaettern(-1);
     else if (e.key === "+" || e.key === "=") { zoomen(zz * 1.6, m[0], m[1]); gleiten(); }
     else if (e.key === "-") { zoomen(zz / 1.6, m[0], m[1]); gleiten(); }
     else if (e.key === "Tab") {
-      var k = [$("zurueck"), $("weiter"), $("zu")], n = k.indexOf(document.activeElement);
-      k[(n + (e.shiftKey ? 2 : 1)) % 3].focus(); e.preventDefault();
+      var k = werke.length > 1 ? [links, rechts, $("zu")] : [$("zu")], n = k.indexOf(document.activeElement);
+      if (n < 0) n = e.shiftKey ? 0 : -1;
+      k[(n + (e.shiftKey ? k.length - 1 : 1)) % k.length].focus({ preventScroll: true }); e.preventDefault();
     }
   });
 
@@ -163,7 +224,7 @@
   }, { passive: false });
 
   // maus bewegt, finger zieht, zwei finger zoomen, wischen blättert, tippen zoomt
-  var zeiger = new Map(), start = null, bewegt = false, anfang = null;
+  var zeiger = new Map(), start = null, bewegt = false, anfang = null, knopf = null, zug = 0;
   function neuStart() {
     var p = Array.from(zeiger.values());
     start = !p.length ? null : p.length === 1 ? { a: p[0], x: zx, y: zy } : {
@@ -173,7 +234,7 @@
   }
   buehne.addEventListener("pointerdown", function (e) {
     if (e.button) return;
-    if (!zeiger.size) { bewegt = false; anfang = { x: e.clientX, y: e.clientY }; }
+    if (!zeiger.size) { bewegt = false; zug = 0; anfang = { x: e.clientX, y: e.clientY }; knopf = e.target.closest("button"); }
     if (e.pointerType === "mouse") return;
     buehne.setPointerCapture(e.pointerId);
     zeiger.set(e.pointerId, { x: e.clientX, y: e.clientY });
@@ -192,9 +253,12 @@
       var dx = p[0].x - start.a.x, dy = p[0].y - start.a.y;
       if (Math.abs(dx) + Math.abs(dy) > 8) bewegt = true;
       if (!bewegt) return;
+      // eingepasst: die ganze reihe hängt am finger
+      if (zz <= 1.01) { if (werke.length > 1) ziehen(zug = dx); return; }
       zielen(zz, start.x + dx, start.y + dy);
     } else {
       bewegt = true;
+      if (zug) ziehen(zug = 0);
       var nz = Math.max(1, Math.min(MAX, start.z * Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y) / start.d));
       var W = buehne.clientWidth / 2, H = buehne.clientHeight / 2;
       var mx = (p[0].x + p[1].x) / 2 - W, my = (p[0].y + p[1].y) / 2 - H;
@@ -208,9 +272,15 @@
     if (!anfang || zeiger.size) return neuStart();
     var dx = e.clientX - anfang.x, dy = e.clientY - anfang.y;
     anfang = null; start = null;
-    if (e.type === "pointercancel" || !bild.naturalWidth) return;
+    if (e.type === "pointercancel") { if (zug) rollen(zug); return; }
+    if (knopf && !bewegt) {
+      if (Math.abs(dx) + Math.abs(dy) < 12) blaettern(knopf === rechts ? 1 : -1);
+      return;
+    }
+    if (!bild.naturalWidth) return;
     if (!maus && bewegt) {
-      if (zz <= 1.01 && Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) zeigen(index + (dx < 0 ? 1 : -1));
+      if (zug && Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) blaettern(dx < 0 ? 1 : -1, zug);
+      else if (zug) rollen(zug);
       return;
     }
     var r = bild.getBoundingClientRect();
@@ -228,14 +298,14 @@
 
   fetch("/gallery/serien.json").then(function (r) { return r.json(); }).then(function (alle) {
     var id = new URLSearchParams(location.search).get("s");
-    var nr = Math.max(0, alle.findIndex(function (s) { return s.id === id; }));
-    serie = alle[nr]; werke = serie.werke; endung = serie.endung || "jpg";
+    var platz = Math.max(0, alle.findIndex(function (s) { return s.id === id; }));
+    serie = alle[platz]; werke = serie.werke; endung = serie.endung || "jpg";
     document.title = serie.titel + " · 2114112";
     $("titel").textContent = serie.titel;
     if (serie.link) { $("link").href = serie.link; $("link").setAttribute("aria-label", "sammlung ansehen"); $("link").hidden = false; }
     if (endung === "gif") { $("raster").classList.add("pixel"); buehne.classList.add("pixel"); }
 
-    $("weiter").parentElement.style.visibility = werke.length > 1 ? "" : "hidden";
+    links.hidden = rechts.hidden = werke.length < 2;
     werke.forEach(function (w, i) {
       var a = document.createElement("a");
       a.href = "#" + w.id;
@@ -248,9 +318,9 @@
       $("raster").appendChild(a);
     });
 
-    var n = alle[(nr + 1) % alle.length];
+    var n = alle[(platz + 1) % alle.length];
     $("naechste").href = "/gallery/serie.html?s=" + n.id;
-    $("naechste").textContent = n.titel + " >";
+    $("naechste").textContent = n.titel;
     $("naechste").hidden = false;
 
     var ziel = decodeURIComponent(location.hash.slice(1));

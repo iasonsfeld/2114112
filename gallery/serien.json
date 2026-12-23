@@ -494,32 +494,38 @@
       {
         "id": "00",
         "v": 1.0,
-        "modell": true
+        "modell": true,
+        "luft": [0.19, 0.19]
       },
       {
         "id": "01",
         "v": 1.0,
-        "modell": true
+        "modell": true,
+        "luft": [0.24, 0.2]
       },
       {
         "id": "02",
         "v": 1.0,
-        "modell": true
+        "modell": true,
+        "luft": [0.15, 0.16]
       },
       {
         "id": "03",
         "v": 1.0,
-        "modell": true
+        "modell": true,
+        "luft": [0.16, 0.18]
       },
       {
         "id": "04",
         "v": 1.0,
-        "modell": true
+        "modell": true,
+        "luft": [0.25, 0.24]
       },
       {
         "id": "05",
         "v": 1.0,
-        "modell": true
+        "modell": true,
+        "luft": [0.14, 0.15]
       }
     ]
   }

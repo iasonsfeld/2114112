@@ -260,16 +260,26 @@ transition:opacity .35s var(--weich),visibility 0s .35s;
 .betrachter:focus{outline:0;}
 .betrachter.offen{opacity:1;visibility:visible;transition:opacity .35s var(--weich);}
 .buehne{position:relative;overflow:hidden;touch-action:none;}
-.buehne img{
+.buehne > img{
 position:absolute;left:50%;top:50%;
 max-width:none;
 transform-origin:0 0;
 transition:opacity .3s var(--weich);
 user-select:none;-webkit-user-select:none;-webkit-user-drag:none;
 }
+.nachbar{
+position:absolute;z-index:1;padding:0;
+opacity:.28;
+transition:opacity .35s var(--weich);
+}
+.nachbar[hidden]{display:none;}
+.nachbar img{display:block;width:100%;height:100%;-webkit-user-drag:none;}
+@media (hover:hover){.nachbar:hover{opacity:.7;}}
+.nachbar:focus-visible{opacity:.7;outline:0;}
+.nah .nachbar{opacity:0;pointer-events:none;}
 .leiste{
 display:grid;
-grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
+grid-template-columns:minmax(0,1fr) auto;
 align-items:center;
 gap:16px;
 padding:0 var(--rand);

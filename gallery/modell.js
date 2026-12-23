@@ -23,7 +23,7 @@ var modell = (function () {
     "gl_FragColor=vec4(vec3(pow(h,.72)),1.);}";
 
   return function (huelle, url, wahl) {
-    var frei = wahl && wahl.frei, c = document.createElement("canvas");
+    var frei = wahl && wahl.frei, rand = wahl && wahl.rand || 0, c = document.createElement("canvas");
     var gl = c.getContext("webgl", { antialias: true, alpha: true });
     if (!gl) return null;
     var ruhig = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -78,7 +78,7 @@ var modell = (function () {
       neu = true; los();
     }
     function zeichnen() {
-      var b = c.width, h = c.height, m = Math.min(b, h) * 0.96;
+      var b = c.width, h = c.height, m = Math.min(b - 2 * rand * b / (c.clientWidth || b), h) * 0.96;
       gl.viewport(0, 0, b, h);
       gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
       gl.uniformMatrix3fv(ort.d, false, lage);
@@ -106,7 +106,7 @@ var modell = (function () {
       requestAnimationFrame(bild);
     }
     function los() { if (!laeuft && zahl) { laeuft = true; requestAnimationFrame(bild); } }
-    function zoomen(f) { zZoom = Math.max(0.7, Math.min(4, zZoom * f)); los(); }
+    function zoomen(f) { zZoom = Math.max(0.7, Math.min(4, zZoom * f)); if (wahl && wahl.zoomt) wahl.zoomt(zZoom > 1.05); los(); }
 
     var finger = new Map(), weite = 0, wann = 0;
     if (frei) {
@@ -161,6 +161,7 @@ var modell = (function () {
     }).catch(function () { if (!aus && wahl && wahl.fehler) wahl.fehler(); });
 
     return {
+      flaeche: c,
       dreh: function (x, y) { v = [y * 1.6, x * 1.6, 0]; los(); },
       zoom: zoomen,
       ende: function () {
