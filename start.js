@@ -28,19 +28,7 @@
   img.src = "/aktuell.avif";
 
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  var gesicht = document.querySelector(".face"), figur = document.querySelector(".figur");
-  function kurz(el, klasse, dauer) {
-    el.classList.add(klasse);
-    setTimeout(function () { el.classList.remove(klasse); }, dauer);
-  }
-  (function blinzeln() {
-    setTimeout(function () {
-      kurz(gesicht, "blinzeln", 130);
-      if (Math.random() < 0.2) setTimeout(function () { kurz(gesicht, "blinzeln", 120); }, 310);
-      blinzeln();
-    }, zufall(2500, 7000));
-  })();
-
+  var figur = document.querySelector(".figur");
   // gabel weitet sich: das ganze bild wird zeilenweise gebogen, nach oben immer stärker,
   // am kreis gar nicht. so gibt es keine naht und keine schnittkante.
   var bild = figur.querySelector("img"), B = 273, H = 844, MITTE = 136, ANSATZ = 236, WEITE = 46;

@@ -1,7 +1,7 @@
 /* 2114112 · ein system für alle seiten */
 
 :root{
---grund:#101010;
+--grund:#000;
 --schrift:#ececec;
 --rand:clamp(20px,3.2vw,48px);
 --weich:cubic-bezier(.2,.6,.2,1);
@@ -14,15 +14,6 @@ background:var(--grund);
 -webkit-text-size-adjust:100%;
 text-size-adjust:100%;
 scrollbar-color:#444 transparent;
-}
-/* fernsehrauschen: kachel aus bg.js */
-html::before{
-content:"";
-position:fixed;inset:0;
-z-index:-1;
-background:var(--rauschen,none);
-background-size:var(--korngroesse,256px);
-pointer-events:none;
 }
 
 @view-transition{navigation:auto;}
@@ -150,8 +141,6 @@ animation:atmen 8s ease-in-out infinite;
 }
 .symbol.face{width:clamp(190px,21vw,290px);aspect-ratio:960/378;animation-duration:11s;animation-delay:-4s;}
 .symbol .teil{position:absolute;left:0;top:0;width:100%;height:auto;-webkit-user-drag:none;}
-.auge{transform-origin:50% 55%;transition:transform 90ms ease-in;}
-.blinzeln .auge{transform:scaleY(.06);transition:transform 70ms ease-out;}
 /* figur als leinwand mit rand, damit beim weiten nichts abgeschnitten wird */
 .symbol canvas{position:absolute;left:-50%;top:-10%;width:200%;height:120%;pointer-events:none;}
 @keyframes atmen{
@@ -260,7 +249,7 @@ margin:0;padding:0;border:0;
 display:grid;
 grid-template-rows:minmax(0,1fr) 72px;
 color:inherit;
-background:#0b0b0b;
+background:var(--grund);
 opacity:0;visibility:hidden;
 transition:opacity .35s var(--weich),visibility 0s .35s;
 }
