@@ -81,8 +81,10 @@ padding:12px 8px 12px 0;
 margin:-12px 0;
 }
 .kenogramm button::before{content:"";position:absolute;inset:-6px -12px;}
-/* < hängt im seitenrand, die zeichen bleiben auf der textkante */
-.kenogramm button:first-child{width:14px;margin-left:-18px;padding:12px 0;}
+/* archiv: < zeichen > groß und mittig über dem text */
+.kenogramm.mitte{justify-content:center;gap:18px;margin:14px 0 36px;font-size:26px;line-height:1.2;letter-spacing:5px;}
+.kenogramm.mitte > span{margin-right:-5px;white-space:nowrap;}
+.kenogramm.mitte button{padding:12px 4px;}
 .kenogramm button:hover{opacity:.55;}
 .kenogramm button[disabled]{opacity:.25;}
 

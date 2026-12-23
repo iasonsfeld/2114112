@@ -41,7 +41,7 @@
     ]).then(function (e) {
       if (dieser !== lauf) return;
       var kopf = document.createElement("div"), zk = document.createElement("span");
-      kopf.className = "kenogramm";
+      kopf.className = "kenogramm mitte";
       zk.textContent = kenogramm(nr);
       var z = knopf("<", "zurück", zurueck), w = knopf(">", "weiter", weiter);
       z.disabled = pos === 0;
