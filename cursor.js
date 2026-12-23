@@ -21,7 +21,7 @@
 
   var css =
     "a,button{cursor:" + ring + ",pointer;}" +
-    ".raster a,.reihe a,.fenster{cursor:" + oeffnen + ",zoom-in;}" +
+    ".raster a,.reihe a{cursor:" + oeffnen + ",zoom-in;}" +
     ".buehne{cursor:" + punkt + ",crosshair;}";
   var st = document.createElement("style");
   st.textContent = css;

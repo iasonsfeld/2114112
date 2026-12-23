@@ -14,28 +14,18 @@
     });
   }).catch(function () {});
 
-  // fenster: ein langsam wandernder ausschnitt einer zufälligen zeichnung
-  var img = document.getElementById("ausschnitt"), fenster = document.getElementById("fenster");
-  fetch("/gallery/serien.json").then(function (r) { return r.json(); }).then(function (serien) {
-    var alle = [];
-    serien.forEach(function (s) {
-      if (s.endung !== "gif") s.werke.forEach(function (w) { if (!w.modell) alle.push([s, w]); });
-    });
-    var wahl = alle[Math.floor(Math.random() * alle.length)], s = wahl[0], w = wahl[1];
-    var x = Math.random() < 0.5 ? 1 : -1, y = Math.random() < 0.5 ? 1 : -1;
-    img.style.setProperty("--ax", zufall(10, 21) * x + "%");
-    img.style.setProperty("--ay", zufall(6, 21) * y + "%");
-    img.style.setProperty("--bx", -zufall(10, 21) * x + "%");
-    img.style.setProperty("--by", -zufall(6, 21) * y + "%");
-    fenster.href = "/gallery/serie.html?s=" + s.id + "#" + w.id;
-    img.alt = w.titel || s.titel;
-    img.onload = function () { img.classList.add("da"); };
-    var ort = "/gallery/serien/" + s.id + "/", gross = ort + w.id + ".jpg";
-    // kleine flächen bekommen die leichte fassung
-    var leicht = fenster.clientWidth < 600;
-    img.onerror = function () { img.onerror = null; img.src = gross; };
-    img.src = leicht ? ort + "fenster/" + w.id + ".avif" : gross;
-  }).catch(function () {});
+  // fenster: ein langsam wandernder, immer anderer ausschnitt der zeichnung, die gerade entsteht
+  var img = document.getElementById("ausschnitt");
+  var x = Math.random() < 0.5 ? 1 : -1, y = Math.random() < 0.5 ? 1 : -1;
+  img.style.objectPosition = zufall(0, 100) + "% " + zufall(0, 100) + "%";
+  img.style.setProperty("--ax", zufall(10, 21) * x + "%");
+  img.style.setProperty("--ay", zufall(6, 21) * y + "%");
+  img.style.setProperty("--bx", -zufall(10, 21) * x + "%");
+  img.style.setProperty("--by", -zufall(6, 21) * y + "%");
+  img.onload = function () { img.classList.add("da"); };
+  // ältere browser ohne avif
+  img.onerror = function () { img.onerror = null; img.src = "/aktuell.jpg"; };
+  img.src = "/aktuell.avif";
 
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   var gesicht = document.querySelector(".face"), figur = document.querySelector(".figur");

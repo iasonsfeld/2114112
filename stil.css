@@ -101,7 +101,6 @@ height:100vh;height:100svh;
 overflow:hidden;
 display:block;
 }
-.fenster:hover{opacity:1;}
 .fenster img{
 width:100%;height:100%;
 object-fit:cover;
@@ -110,7 +109,6 @@ transition:opacity 1.6s var(--weich);
 animation:drift 110s ease-in-out infinite alternate;
 }
 .fenster img.da{opacity:.86;}
-.fenster:hover img.da{opacity:1;}
 @keyframes drift{
 from{transform:scale(1.8) translate(var(--ax,-18%),var(--ay,-16%));}
 to{transform:scale(1.8) translate(var(--bx,18%),var(--by,16%));}
