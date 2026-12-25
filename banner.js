@@ -1,6 +1,6 @@
-// banner der startseite: ein ausschnitt der zeichnung, die gerade entsteht, dreht sich sehr langsam,
-// wandert und kommt näher oder rückt weg, nie ist das ganze blatt zu sehen;
-// darüber liegt ein leichtes rauschen.
+// banner der startseite: ausschnitte der zeichnung, die gerade entsteht, hart aneinander geschnitten.
+// jede einstellung hat eine eigene stelle, nähe und lage und dreht sich langsam;
+// nie ist das ganze blatt zu sehen, darüber liegt ein leichtes rauschen.
 // ohne webgl oder bei reduzierter bewegung bleibt das (langsam wandernde) bild.
 (function () {
   var huelle = document.querySelector(".fenster"), img = document.getElementById("ausschnitt");
@@ -26,8 +26,17 @@
     var c = document.createElement("canvas"), gl = c.getContext("webgl2", { antialias: false, alpha: false });
     if (!gl) return false;
     var ort, sichtbar = true, laeuft = false, uhr = 0, zuletzt = 0, da = 0;
-    // jeder besuch: andere mitte, andere lage, andere richtung
-    var a = zufall(0, 6.283), b = zufall(0, 6.283), z0 = zufall(0, 6.283), w0 = zufall(0, 6.283), sinn = Math.random() < 0.5 ? -1 : 1, korn = 0, takt = 0;
+    var korn = 0, takt = 0, schnitt = 0, e = null;
+    // neue einstellung: die nähe wechselt deutlich, damit der sprung als schnitt zu lesen ist
+    function schneiden() {
+      var nah = e ? (e.nah + zufall(0.3, 0.7)) % 1 : Math.random(), rein = Math.random() < 0.5 ? -1 : 1;
+      e = {
+        nah: nah, zoom: 0.92 * Math.pow(2.6, nah), fahrt: rein * zufall(0.006, 0.014),
+        x: zufall(-1, 1), y: zufall(-1, 1), lage: zufall(0, 6.283),
+        dreh: (e && e.dreh > 0 ? -1 : 1) * zufall(0.022, 0.045), seit: uhr
+      };
+      schnitt = uhr + zufall(4, 9);
+    }
     function bauen() {
       var prog = gl.createProgram();
       [[gl.VERTEX_SHADER, ECKE], [gl.FRAGMENT_SHADER, FLAECHE]].forEach(function (t) {
@@ -55,14 +64,15 @@
     }
     function zeichnen() {
       var f = c.width / huelle.clientWidth, breite = Math.max(760, huelle.clientWidth * 1.4) * f;
-      // zoom 0,85 bis 2,4-fach, einmal hin und zurück in gut 50 sekunden
-      breite *= 1.43 * Math.exp(0.52 * Math.sin(z0 + uhr * 0.12));
+      if (!e || uhr >= schnitt) schneiden();
+      var t = uhr - e.seit;
+      breite *= Math.max(0.86, e.zoom * Math.exp(e.fahrt * t));
       gl.viewport(0, 0, c.width, c.height);
       gl.uniform2f(ort.mass, c.width, c.height);
       // nur so weit wandern, dass der ausschnitt in jeder drehung auf dem blatt bleibt
-      var weit = Math.max(0, Math.min(0.24, 0.495 - Math.hypot(c.width, c.height) / breite / 2));
-      gl.uniform2f(ort.ort, 0.5 + weit * Math.sin(a + uhr * 0.027), 0.5 + weit * Math.sin(b + uhr * 0.019));
-      gl.uniform1f(ort.winkel, w0 + uhr * 0.016 * sinn); gl.uniform1f(ort.korn, korn); gl.uniform1f(ort.breite, breite); gl.uniform1f(ort.da, da * da * (3 - 2 * da));
+      var weit = Math.max(0, Math.min(0.4, 0.495 - Math.hypot(c.width, c.height) / breite / 2));
+      gl.uniform2f(ort.ort, 0.5 + weit * e.x, 0.5 + weit * e.y);
+      gl.uniform1f(ort.winkel, e.lage + e.dreh * t); gl.uniform1f(ort.korn, korn); gl.uniform1f(ort.breite, breite); gl.uniform1f(ort.da, da * da * (3 - 2 * da));
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     }
     function bild(t) {
