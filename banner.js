@@ -6,9 +6,9 @@
   var huelle = document.querySelector(".fenster"), img = document.getElementById("ausschnitt");
   function zufall(a, b) { return a + Math.random() * (b - a); }
   img.style.objectPosition = "50% " + zufall(10, 90) + "%";
-  img.onerror = function () { img.onerror = null; img.src = "/aktuell.jpg"; };
+  img.onerror = function () { img.onerror = null; img.src = "/aktuell.jpg?v=2"; };
   img.onload = function () { if (!drehung()) img.classList.add("da"); };
-  img.src = "/aktuell.avif";
+  img.src = "/aktuell.avif?v=2";
 
   var ECKE = "#version 300 es\nin vec2 p;void main(){gl_Position=vec4(p,0.,1.);}";
   var FLAECHE = "#version 300 es\nprecision highp float;uniform sampler2D bild;uniform vec2 mass,ort;uniform float winkel,korn,breite,da;out vec4 f;" +
