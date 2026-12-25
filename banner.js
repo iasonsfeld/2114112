@@ -1,4 +1,5 @@
 // banner der startseite: ein ausschnitt der zeichnung, die gerade entsteht, dreht sich sehr langsam,
+// wandert und kommt näher oder rückt weg, nie ist das ganze blatt zu sehen;
 // darüber liegt ein leichtes rauschen.
 // ohne webgl oder bei reduzierter bewegung bleibt das (langsam wandernde) bild.
 (function () {
@@ -14,6 +15,9 @@
     "float h(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}" +
     "void main(){vec2 c=(gl_FragCoord.xy-.5*mass)/breite;c.y=-c.y;float s=sin(winkel),k=cos(winkel);" +
     "float l=texture(bild,ort+mat2(k,s,-s,k)*c).r;" +
+    "float u=breite/float(textureSize(bild,0).x),e=clamp(.7/u,.14,.5);" +
+    // nah heran bleiben die linien scharf
+    "l=mix(l,smoothstep(.5-e,.5+e,l),clamp(u-1.,0.,1.));" +
     "float r=h(floor(gl_FragCoord.xy/1.5)+korn);" +
     "f=vec4(vec3(l*(.9-.22*r)+.05*r*r)*da,1.);}";
 
@@ -23,7 +27,7 @@
     if (!gl) return false;
     var ort, sichtbar = true, laeuft = false, uhr = 0, zuletzt = 0, da = 0;
     // jeder besuch: andere mitte, andere lage, andere richtung
-    var mx = zufall(0.36, 0.64), my = zufall(0.36, 0.64), w0 = zufall(0, 6.283), sinn = Math.random() < 0.5 ? -1 : 1, korn = 0, takt = 0;
+    var a = zufall(0, 6.283), b = zufall(0, 6.283), z0 = zufall(0, 6.283), w0 = zufall(0, 6.283), sinn = Math.random() < 0.5 ? -1 : 1, korn = 0, takt = 0;
     function bauen() {
       var prog = gl.createProgram();
       [[gl.VERTEX_SHADER, ECKE], [gl.FRAGMENT_SHADER, FLAECHE]].forEach(function (t) {
@@ -51,9 +55,13 @@
     }
     function zeichnen() {
       var f = c.width / huelle.clientWidth, breite = Math.max(760, huelle.clientWidth * 1.4) * f;
+      // zoom 0,85 bis 2,4-fach, einmal hin und zurück in gut 50 sekunden
+      breite *= 1.43 * Math.exp(0.52 * Math.sin(z0 + uhr * 0.12));
       gl.viewport(0, 0, c.width, c.height);
       gl.uniform2f(ort.mass, c.width, c.height);
-      gl.uniform2f(ort.ort, mx, my);
+      // nur so weit wandern, dass der ausschnitt in jeder drehung auf dem blatt bleibt
+      var weit = Math.max(0, Math.min(0.24, 0.495 - Math.hypot(c.width, c.height) / breite / 2));
+      gl.uniform2f(ort.ort, 0.5 + weit * Math.sin(a + uhr * 0.027), 0.5 + weit * Math.sin(b + uhr * 0.019));
       gl.uniform1f(ort.winkel, w0 + uhr * 0.016 * sinn); gl.uniform1f(ort.korn, korn); gl.uniform1f(ort.breite, breite); gl.uniform1f(ort.da, da * da * (3 - 2 * da));
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     }
